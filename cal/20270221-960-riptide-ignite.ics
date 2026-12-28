@@ -9,6 +9,8 @@ DTSTART:20270221T210000Z
 DTEND:20270222T000000Z
 SUMMARY:Ignite
 LOCATION:Riptide Cafe & Bar\, 23 Plum Island Blvd\, Newbury\, MA
-DESCRIPTION:Listed time: 4–7 PM\nCheck with the place before you go.
+DESCRIPTION:Listed time: 4–7 PM\nCheck with the place before you go.\n
+ https://www.riptidepi.com/
+URL:https://www.riptidepi.com/
 END:VEVENT
 END:VCALENDAR

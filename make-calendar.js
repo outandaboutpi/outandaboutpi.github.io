@@ -8,7 +8,7 @@ const src=html.slice(html.indexOf('const SRC=['),html.indexOf('const OK=')),ok=h
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),dir=path.join(__dirname,'cal');
 fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir);let n=0;const seen=new Set();
 for(const k of KEYS){const s=SRC.find(x=>x.k===k);for(const q of L[k].items){if(!q||!q.n)continue;
- const name=String(q.n).slice(0,80),e={n:name,p:s.p(String(q.p||'')).slice(0,80),u:OK.test(q.u)?q.u:'',k:k+'|'+name};
- for(const x of Array.isArray(q.dates)?q.dates:[q]){if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.d)||x.d<today)continue;
+ const name=String(q.n).slice(0,80),base={n:name,p:s.p(String(q.p||'')).slice(0,80),u:OK.test(q.u)?q.u:k==='riptide'?'https://www.riptidepi.com/':'',k:k+'|'+name};
+ for(const x of Array.isArray(q.dates)?q.dates:[q]){if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.d)||x.d<today)continue;const e=OK.test(x.u)?{...base,u:x.u}:base;
   for(let i=0;i<Math.max(1,C.times(x.t).length);i++){const f=C.entry(e,x.d,x.t,i).file;if(seen.has(f))continue;seen.add(f);fs.writeFileSync(path.join(dir,f),C.ics(e,x.d,x.t,i,L[k].at||Date.now()));n++}}}}
 console.log(n+' calendar files');
