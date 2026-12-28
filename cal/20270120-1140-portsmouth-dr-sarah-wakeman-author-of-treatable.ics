@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270120-1140-portsmouth-dr-sarah-wakeman-author-of-treatable@outand
+ aboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270121T000000Z
+DTEND:20270121T020000Z
+SUMMARY:Dr. Sarah Wakeman\, author of Treatable
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/sarah-wakeman/
+URL:https://www.themusichall.org/events/sarah-wakeman/
+END:VEVENT
+END:VCALENDAR

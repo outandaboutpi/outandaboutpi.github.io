@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270131-1140-portsmouth-sean-rowe@outandaboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270201T000000Z
+DTEND:20270201T020000Z
+SUMMARY:Sean Rowe
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/sean-rowe/
+URL:https://www.themusichall.org/events/sean-rowe/
+END:VEVENT
+END:VCALENDAR

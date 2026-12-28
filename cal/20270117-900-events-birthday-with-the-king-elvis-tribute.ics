@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270117-900-events-birthday-with-the-king-elvis-tribute@outandabout
+ pi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270117T200000Z
+DTEND:20270117T220000Z
+SUMMARY:Birthday with the King: Elvis Tribute
+LOCATION:Firehouse\, Newburyport\, MA
+DESCRIPTION:Listed time: 3 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://firehouse.org/event/elvis-27/2027-01-15/
+URL:https://firehouse.org/event/elvis-27/2027-01-15/
+END:VEVENT
+END:VCALENDAR

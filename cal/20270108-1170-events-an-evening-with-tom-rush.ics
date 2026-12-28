@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270108-1170-events-an-evening-with-tom-rush@outandaboutpi.github.i
+ o
+DTSTAMP:20261228T141640Z
+DTSTART:20270109T003000Z
+DTEND:20270109T023000Z
+SUMMARY:An Evening with Tom Rush
+LOCATION:Firehouse\, Newburyport\, MA
+DESCRIPTION:Listed time: 7:30 PM\nEnd time is a guess\nCheck with the pl
+ ace before you go.\nhttps://firehouse.org/event/an-evening-with-tom-rus
+ h/2027-01-08/
+URL:https://firehouse.org/event/an-evening-with-tom-rush/2027-01-08/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270117-day-trustees-castle-neck-hike-in-the-dunes@outandaboutpi.gi
+ thub.io
+DTSTAMP:20261228T141640Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Castle Neck Hike in the Dunes
+LOCATION:Crane Beach\, Ipswich\, MA
+DESCRIPTION:No start time listed\nCheck with the place before you go.\nh
+ ttps://thetrustees.org/event/450857/
+URL:https://thetrustees.org/event/450857/
+END:VEVENT
+END:VCALENDAR

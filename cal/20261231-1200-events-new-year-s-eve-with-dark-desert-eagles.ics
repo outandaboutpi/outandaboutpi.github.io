@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20261231-1200-events-new-year-s-eve-with-dark-desert-eagles@outandab
+ outpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270101T010000Z
+DTEND:20270101T030000Z
+SUMMARY:New Year's Eve with Dark Desert Eagles
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: Doors 8 PM\nEnd time is a guess\nCheck with the
+  place before you go.\nhttps://www.blueoceanhall.com/event/dark-desert-
+ eagles-ft-special-guest-gary-cherone-friends/
+URL:https://www.blueoceanhall.com/event/dark-desert-eagles-ft-special-gu
+ est-gary-cherone-friends/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270131-660-events-hard-cider-pop-up-free-tastings@outandaboutpi.gi
+ thub.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270131T160000Z
+DTEND:20270131T200000Z
+SUMMARY:Hard Cider Pop-Up & Free Tastings
+LOCATION:Cider Hill Farm\, 45 Fern Ave\, Amesbury\, MA
+DESCRIPTION:Listed time: 11 AM–3 PM\nCheck with the place before you g
+ o.\nhttps://www.ciderhill.com/events/winter-hard-cider-pop-up-store-fre
+ e-tastings-2027-01-27-11-00
+URL:https://www.ciderhill.com/events/winter-hard-cider-pop-up-store-free
+ -tastings-2027-01-27-11-00
+END:VEVENT
+END:VCALENDAR

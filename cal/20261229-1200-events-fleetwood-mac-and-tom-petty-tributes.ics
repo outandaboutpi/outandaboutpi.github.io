@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20261229-1200-events-fleetwood-mac-and-tom-petty-tributes@outandabou
+ tpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20261230T010000Z
+DTEND:20261230T030000Z
+SUMMARY:Fleetwood Mac and Tom Petty tributes
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: 8 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.blueoceanhall.com/event/silver-springs-fle
+ etwood-mac-tribute-being-petty-the-tom-petty-experience/
+URL:https://www.blueoceanhall.com/event/silver-springs-fleetwood-mac-tri
+ bute-being-petty-the-tom-petty-experience/
+END:VEVENT
+END:VCALENDAR

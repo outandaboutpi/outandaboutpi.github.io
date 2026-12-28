@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270109-1170-portsmouth-a-band-of-brothers@outandaboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270110T003000Z
+DTEND:20270110T023000Z
+SUMMARY:A Band of Brothers
+LOCATION:Jimmy's Jazz & Blues Club\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7:30 PM\nEnd time is a guess\nCheck with the pl
+ ace before you go.\nhttps://jimmysoncongress.com/event/a-band-of-brothe
+ rs/
+URL:https://jimmysoncongress.com/event/a-band-of-brothers/
+END:VEVENT
+END:VCALENDAR

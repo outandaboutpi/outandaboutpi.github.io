@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270105-1140-portsmouth-film-two-mules-for-sister-sara-1970@outanda
+ boutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270106T000000Z
+DTEND:20270106T020000Z
+SUMMARY:Film: Two Mules for Sister Sara (1970)
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/two-mules-for-sist
+ er-sara/
+URL:https://www.themusichall.org/events/two-mules-for-sister-sara/
+END:VEVENT
+END:VCALENDAR

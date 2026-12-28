@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270116-660-events-old-newbury-saturday-house-tours@outandaboutpi.g
+ ithub.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270116T160000Z
+DTEND:20270116T200000Z
+SUMMARY:Old Newbury Saturday House Tours
+LOCATION:Museum of Old Newbury\, Newburyport\, MA
+DESCRIPTION:Listed time: 11 AM–3 PM\nCheck with the place before you g
+ o.\nhttps://www.newburyhistory.org/calendar
+URL:https://www.newburyhistory.org/calendar
+END:VEVENT
+END:VCALENDAR

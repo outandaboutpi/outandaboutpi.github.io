@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270119-1140-portsmouth-film-renoir-love-exhibition-on-screen@outan
+ daboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270120T000000Z
+DTEND:20270120T020000Z
+SUMMARY:Film: Renoir & Love (Exhibition on Screen)
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/exhibition-on-scre
+ en-renoir-love/
+URL:https://www.themusichall.org/events/exhibition-on-screen-renoir-love
+ /
+END:VEVENT
+END:VCALENDAR

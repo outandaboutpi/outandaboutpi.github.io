@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270106-1140-portsmouth-film-high-plains-drifter-1973@outandaboutpi
+ .github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270107T000000Z
+DTEND:20270107T020000Z
+SUMMARY:Film: High Plains Drifter (1973)
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/high-plains-drifte
+ r-1973/
+URL:https://www.themusichall.org/events/high-plains-drifter-1973/
+END:VEVENT
+END:VCALENDAR

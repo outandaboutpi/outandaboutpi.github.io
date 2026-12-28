@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20261231-1260-riptide-new-year-s-eve-party@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270101T020000Z
+DTEND:20270101T050000Z
+SUMMARY:New Year's Eve Party
+LOCATION:Riptide Cafe & Bar\, 23 Plum Island Blvd\, Newbury\, MA
+DESCRIPTION:Listed time: 9 PM–12 AM\nCheck with the place before you g
+ o.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270127-660-events-free-winter-walking-tour@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270127T160000Z
+DTEND:20270127T180000Z
+SUMMARY:Free Winter Walking Tour
+LOCATION:Cider Hill Farm\, 45 Fern Ave\, Amesbury\, MA
+DESCRIPTION:Listed time: 11 AM\nEnd time is a guess\nCheck with the plac
+ e before you go.\nhttps://www.ciderhill.com/events/free-winter-walking-
+ tour-at-cider-hill-farm
+URL:https://www.ciderhill.com/events/free-winter-walking-tour-at-cider-h
+ ill-farm
+END:VEVENT
+END:VCALENDAR

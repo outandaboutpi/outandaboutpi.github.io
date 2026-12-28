@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270116-600-portsmouth-knit-a-watch-cap@outandaboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270116T150000Z
+DTEND:20270116T190000Z
+SUMMARY:Knit a Watch Cap
+LOCATION:Strawbery Banke\, Portsmouth\, NH
+DESCRIPTION:Listed time: 10 AM–2 PM\nCheck with the place before you g
+ o.\nhttps://www.strawberybanke.org/events-collection/knit-a-watch-cap
+URL:https://www.strawberybanke.org/events-collection/knit-a-watch-cap
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270123-600-trustees-winter-botany-workshop@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:Winter Botany Workshop
+LOCATION:Long Hill\, Beverly\, MA
+DESCRIPTION:Listed time: 10 AM–noon\nCheck with the place before you g
+ o.\nhttps://thetrustees.org/event/450774/
+URL:https://thetrustees.org/event/450774/
+END:VEVENT
+END:VCALENDAR

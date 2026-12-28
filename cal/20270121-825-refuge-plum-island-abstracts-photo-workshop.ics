@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270121-825-refuge-plum-island-abstracts-photo-workshop@outandabout
+ pi.github.io
+DTSTAMP:20261228T144622Z
+DTSTART:20270121T184500Z
+DTEND:20270121T214500Z
+SUMMARY:Plum Island Abstracts photo workshop
+LOCATION:Parker River Refuge Gatehouse\, Newbury\, MA
+DESCRIPTION:Listed time: 1:45–4:45 PM\nCheck with the place before you
+  go.\nhttps://events.humanitix.com/plum-island-abstracts-8nmaag7m
+URL:https://events.humanitix.com/plum-island-abstracts-8nmaag7m
+END:VEVENT
+END:VCALENDAR

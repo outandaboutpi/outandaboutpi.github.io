@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270117-1170-events-comedian-bob-marley@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270118T003000Z
+DTEND:20270118T023000Z
+SUMMARY:Comedian Bob Marley
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: 7:30 PM\nEnd time is a guess\nCheck with the pl
+ ace before you go.\nhttps://www.blueoceanhall.com/event/comedian-bob-ma
+ rley-2/
+URL:https://www.blueoceanhall.com/event/comedian-bob-marley-2/
+END:VEVENT
+END:VCALENDAR

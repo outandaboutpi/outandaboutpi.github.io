@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270124-960-portsmouth-film-tangles@outandaboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270124T210000Z
+DTEND:20270124T230000Z
+SUMMARY:Film: Tangles
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 4 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/tangles/
+URL:https://www.themusichall.org/events/tangles/
+END:VEVENT
+END:VCALENDAR

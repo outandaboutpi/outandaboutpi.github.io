@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270131-960-events-recycled-percussion@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270131T210000Z
+DTEND:20270131T230000Z
+SUMMARY:Recycled Percussion
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: Noon & 4 PM\nEnd time is a guess\nCheck with th
+ e place before you go.\nhttps://www.blueoceanhall.com/event/recycled-pe
+ rcussion-6/
+URL:https://www.blueoceanhall.com/event/recycled-percussion-6/
+END:VEVENT
+END:VCALENDAR

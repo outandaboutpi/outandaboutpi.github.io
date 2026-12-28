@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270123-1200-events-draw-the-line-aerosmith-tribute@outandaboutpi.g
+ ithub.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270124T010000Z
+DTEND:20270124T030000Z
+SUMMARY:Draw the Line (Aerosmith tribute)
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: 8 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.blueoceanhall.com/event/draw-the-line-4/
+URL:https://www.blueoceanhall.com/event/draw-the-line-4/
+END:VEVENT
+END:VCALENDAR

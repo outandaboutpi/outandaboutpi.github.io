@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270117-600-trustees-practical-approach-to-seed-starting@outandabou
+ tpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270117T150000Z
+DTEND:20270117T170000Z
+SUMMARY:Practical Approach to Seed Starting
+LOCATION:Stevens-Coolidge\, North Andover\, MA
+DESCRIPTION:Listed time: 10 AM–noon\nCheck with the place before you g
+ o.\nhttps://thetrustees.org/event/450759/
+URL:https://thetrustees.org/event/450759/
+END:VEVENT
+END:VCALENDAR

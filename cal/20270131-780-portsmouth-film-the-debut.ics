@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270131-780-portsmouth-film-the-debut@outandaboutpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270131T180000Z
+DTEND:20270131T200000Z
+SUMMARY:Film: The Debut
+LOCATION:The Music Hall Lounge\, 131 Congress St\, Portsmouth\, NH
+DESCRIPTION:Listed time: 1 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.themusichall.org/events/the-debut/
+URL:https://www.themusichall.org/events/the-debut/
+END:VEVENT
+END:VCALENDAR

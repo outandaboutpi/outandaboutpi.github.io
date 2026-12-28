@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270122-1170-portsmouth-the-smithereens-with-wesley-stace@outandabo
+ utpi.github.io
+DTSTAMP:20261228T160144Z
+DTSTART:20270123T003000Z
+DTEND:20270123T023000Z
+SUMMARY:The Smithereens with Wesley Stace
+LOCATION:Jimmy's Jazz & Blues Club\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7:30 PM\nEnd time is a guess\nCheck with the pl
+ ace before you go.\nhttps://jimmysoncongress.com/event/the-smithereens/
+URL:https://jimmysoncongress.com/event/the-smithereens/
+END:VEVENT
+END:VCALENDAR

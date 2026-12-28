@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270129-1200-events-mamma-mania-abba-tribute@outandaboutpi.github.i
+ o
+DTSTAMP:20261228T141640Z
+DTSTART:20270130T010000Z
+DTEND:20270130T030000Z
+SUMMARY:Mamma Mania (ABBA tribute)
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: 8 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.blueoceanhall.com/event/mamma-mania/
+URL:https://www.blueoceanhall.com/event/mamma-mania/
+END:VEVENT
+END:VCALENDAR

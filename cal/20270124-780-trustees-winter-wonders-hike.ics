@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270124-780-trustees-winter-wonders-hike@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270124T180000Z
+DTEND:20270124T200000Z
+SUMMARY:Winter Wonders Hike
+LOCATION:Moraine Farm\, Beverly\, MA
+DESCRIPTION:Listed time: 1–3 PM\nCheck with the place before you go.\n
+ https://thetrustees.org/event/450431/
+URL:https://thetrustees.org/event/450431/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20261228-1140-portsmouth-local-artists-wake-up-mama@outandaboutpi.gi
+ thub.io
+DTSTAMP:20261228T160144Z
+DTSTART:20261229T000000Z
+DTEND:20261229T020000Z
+SUMMARY:Local Artists: Wake Up Mama
+LOCATION:Jimmy's Jazz & Blues Club\, Portsmouth\, NH
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://jimmysoncongress.com/event/local-artist-series
+ -wake-up-mama/
+URL:https://jimmysoncongress.com/event/local-artist-series-wake-up-mama/
+END:VEVENT
+END:VCALENDAR

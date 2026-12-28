@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270123-1170-events-tru-diamond-neil-diamond-tribute@outandaboutpi.
+ github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270124T003000Z
+DTEND:20270124T023000Z
+SUMMARY:Tru Diamond: Neil Diamond Tribute
+LOCATION:Firehouse\, Newburyport\, MA
+DESCRIPTION:Listed time: 7:30 PM\nEnd time is a guess\nCheck with the pl
+ ace before you go.\nhttps://firehouse.org/event/diamond-27/
+URL:https://firehouse.org/event/diamond-27/
+END:VEVENT
+END:VCALENDAR
