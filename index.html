@@ -172,11 +172,11 @@ const G=[
  {k:'ports',n:'Portsmouth Music & Shows',f:q=>q.s==='portsmouth',l:[['The Music Hall','https://www.themusichall.org/calendar'],['Jimmy’s','https://jimmysoncongress.com/tickets/']]},
  {k:'stage',n:'Concerts & Theaters',f:()=>true,l:[['Firehouse','https://firehouse.org/events/'],['Blue Ocean','https://www.blueoceanhall.com/']]}];
 function places(){
- const open=new Set([...$('p2').querySelectorAll('details[open]')].map(e=>e.dataset.k)),first=!$('p2').children.length;let rest=SRC.flatMap(s=>items(s).map(q=>({...q,s:s.k})));
+ const open=new Set([...$('p2').querySelectorAll('details[open]')].map(e=>e.dataset.k));let rest=SRC.flatMap(s=>items(s).map(q=>({...q,s:s.k})));
  $('p2').replaceChildren(...G.map((g,i)=>{
   const mine=rest.filter(g.f);rest=rest.filter(q=>!g.f(q));
   const q=mine.map(q=>({d:q.ds[0].d,t:q.ds[0].t,e:row({...q,p:g.k==='riptide'?q.p.replace(/^Riptide, Plum Island(\. )?/,''):g.k==='cider'?'':q.p},q.ds[0].d,q.ds[0].t,also(q))})).sort(by);
-  const d=mk('details','card'),h=mk('summary','',g.n);d.dataset.k=g.k;d.open=first?i<2:open.has(g.k);h.append(mk('small','',q.length?`${q.length} event${q.length===1?'':'s'}`:''));d.append(h);let last='';
+  const d=mk('details','card'),h=mk('summary','',g.n);d.dataset.k=g.k;d.open=open.has(g.k);h.append(mk('small','',q.length?`${q.length} event${q.length===1?'':'s'}`:''));d.append(h);let last='';
   for(const r of q){if(r.d!==last){last=r.d;d.append(mk('h3','',day(r.d)))}d.append(r.e)}
   const notes=[];if(!q.length&&ready)notes.push('Nothing listed right now.');
   if(g.k==='riptide'){const nm=add(t0,8),m=(L.riptide||{}).months;if(!(Array.isArray(m)&&m.includes(nm.slice(0,7))))notes.push(`The ${fmt(nm,{month:'long'})} band list isn’t posted yet.`)}
