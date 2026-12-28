@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270101-840-events-way-up-south@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270101T190000Z
+DTEND:20270101T220000Z
+SUMMARY:Way Up South
+LOCATION:Newburyport Brewing\, Newburyport\, MA
+DESCRIPTION:Listed time: 2–5 PM\nCheck with the place before you go.\n
+ https://www.nbptbrewing.com/events-list/lmxbrjh3ax76x7gw69r75mlftfgybp
+URL:https://www.nbptbrewing.com/events-list/lmxbrjh3ax76x7gw69r75mlftfgy
+ bp
+END:VEVENT
+END:VCALENDAR

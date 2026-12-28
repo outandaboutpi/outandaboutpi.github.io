@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270102-840-events-atlas@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270102T190000Z
+DTEND:20270102T210000Z
+SUMMARY:ATLAS
+LOCATION:Newburyport Brewing\, Newburyport\, MA
+DESCRIPTION:Listed time: 2–4 PM\nCheck with the place before you go.\n
+ https://www.nbptbrewing.com/events-list/atlas
+URL:https://www.nbptbrewing.com/events-list/atlas
+END:VEVENT
+END:VCALENDAR
