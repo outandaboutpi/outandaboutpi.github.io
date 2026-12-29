@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270612-day-events-sand-sculpting-classic@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Sand Sculpting Classic
+LOCATION:Hampton Beach\, 169 Ocean Blvd\, Hampton\, NH
+DESCRIPTION:No start time listed\nCheck with the place before you go.\nh
+ ttps://hamptonbeach.org/events/sand-sculpture-event/
+URL:https://hamptonbeach.org/events/sand-sculpture-event/
+END:VEVENT
+END:VCALENDAR
