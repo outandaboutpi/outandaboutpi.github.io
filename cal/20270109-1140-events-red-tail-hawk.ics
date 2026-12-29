@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270109-1140-events-red-tail-hawk@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270110T000000Z
+DTEND:20270110T020000Z
+SUMMARY:Red Tail Hawk
+LOCATION:The Grog\, 13 Middle St\, Newburyport\, MA
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.eventbrite.com/e/red-tail-hawk-tickets-200
+ 5415185805
+URL:https://www.eventbrite.com/e/red-tail-hawk-tickets-2005415185805
+END:VEVENT
+END:VCALENDAR

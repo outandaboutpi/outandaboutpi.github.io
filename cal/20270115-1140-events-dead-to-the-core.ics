@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270115-1140-events-dead-to-the-core@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270116T000000Z
+DTEND:20270116T020000Z
+SUMMARY:Dead to the Core
+LOCATION:The Grog\, 13 Middle St\, Newburyport\, MA
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.eventbrite.com/e/dead-to-the-core-tickets-
+ 2005415702350
+URL:https://www.eventbrite.com/e/dead-to-the-core-tickets-2005415702350
+END:VEVENT
+END:VCALENDAR

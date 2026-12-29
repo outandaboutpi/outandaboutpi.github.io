@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270801-day-events-yankee-homecoming@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Yankee Homecoming
+LOCATION:Market Square\, Newburyport\, MA
+DESCRIPTION:No start time listed\nCheck with the place before you go.\nh
+ ttps://yankeehomecoming.com/
+URL:https://yankeehomecoming.com/
+END:VEVENT
+END:VCALENDAR

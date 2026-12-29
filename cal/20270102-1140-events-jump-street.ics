@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270102-1140-events-jump-street@outandaboutpi.github.io
+DTSTAMP:20261228T141640Z
+DTSTART:20270103T000000Z
+DTEND:20270103T020000Z
+SUMMARY:Jump Street
+LOCATION:The Grog\, 13 Middle St\, Newburyport\, MA
+DESCRIPTION:Listed time: 7 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.eventbrite.com/e/jump-street-tickets-20054
+ 08088577
+URL:https://www.eventbrite.com/e/jump-street-tickets-2005408088577
+END:VEVENT
+END:VCALENDAR
