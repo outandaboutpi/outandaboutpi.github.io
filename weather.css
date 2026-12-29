@@ -1,0 +1,150 @@
+/* The Weather tab: Beach Plum inside Out & About. Every rule starts with #wx so nothing leaks into the listings. */
+@font-face{font-family:Kalam;font-weight:700;src:url(kalam.woff2) format("woff2");font-display:swap}
+#wx{--blue:#0c367c;--gold:#f4b244;--green:#045a22;--hot:#a83814;--line:1px solid #0a1c4726;--gap:clamp(8px,1.6vw,14px);--px:clamp(12px,2.4vw,22px);--poster:Poster,"Arial Narrow",sans-serif;--sans:"Source Sans 3",system-ui,sans-serif;
+ position:relative;margin:-12px -12px -32px;padding:12px 12px 32px;grid-template-columns:minmax(0,1fr);gap:var(--gap);font-size:clamp(14px,2.5vw,18px);line-height:1.25}
+#wx ul{margin:0;padding:0;list-style:none}
+#wx h2{display:block;color:inherit;font:400 clamp(19px,4.4vw,30px)/1.15 var(--poster);letter-spacing:.03em}
+#wx .card{position:relative;background:#f9efd8d9;padding:clamp(10px,2vw,18px) var(--px)}
+#wx .n{font-family:var(--poster);font-weight:400;font-size:var(--fs);letter-spacing:.03em;line-height:1;white-space:nowrap}
+/* the sunrise behind the weather cards, only while the tab is open */
+body.wxon{background:none}
+body.wxon::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(#0a1c4780,#0a1c4700 30%),url(sunrise.jpg) 18% 50%/cover #17120f}
+body:not(.wxon) :is(#rain,#snow){display:none}
+/* the three weather pages */
+#sub{display:flex;gap:4px;background:#17293bd9;border-radius:24px;padding:4px}
+#sub button{position:relative;flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:20px;background:none;color:#f7e6bd;font:600 16px/1.1 var(--sans);cursor:pointer}
+#sub button[aria-pressed=true]{background:#f4b244;color:#17293b}
+/* the weather strip on the Today page */
+#glance{background:#17293b;color:#fffaf0;border-radius:6px;overflow:hidden}
+#glance button{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#gw{padding:10px 14px}
+#gw .a{display:grid;grid-template-columns:52px auto minmax(0,1fr);gap:0 12px;align-items:center}
+#gw svg{display:block;width:52px;height:52px;background:#f7e6bd;border-radius:50%;padding:6px}
+#gt{font:400 clamp(42px,12vw,56px)/1 Poster,"Arial Narrow",sans-serif;color:#f4b244}
+#gx b,#gx span{display:block}#gx b{font-size:1.1em}
+#gs{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px;padding-top:8px;border-top:1px solid #f7e6bd40;font-weight:600}
+#gs span:last-child{margin-left:auto;color:#f4b244}
+#ga{padding:11px 14px;min-height:44px;background:#a83814!important;font-weight:700!important}
+body.large #gw .a{grid-template-columns:auto minmax(0,1fr)}body.large #gx{grid-column:1/-1}
+/* Weather around the cards */
+#wx .ice{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none;z-index:2;display:block}
+#rain,#snow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#rain i{position:absolute;inset:-240px;background-size:80px 240px;animation:fall 1.1s linear infinite;will-change:transform}
+#snow i{position:absolute;inset:-240px 0;opacity:.62;background-size:120px 240px;animation:drift 11s linear infinite;will-change:transform}
+@keyframes drift{to{transform:translate3d(0,240px,0)}}
+@keyframes fall{to{transform:translate3d(-80px,240px,0)}}
+body.icy #wx{padding-top:30px}
+body.wet #wx,body.snowy #wx{padding-top:40px;row-gap:clamp(16px,2.4vw,22px)}
+body.snowy #wx{row-gap:clamp(22px,3vw,28px)}
+body.icy #wx{row-gap:clamp(14px,2.2vw,20px)}
+body.snowy #wx .bar{margin-top:16px}
+body.wet #wx .bar,body.icy #wx .bar{margin-bottom:21px}
+
+/* Page 1: sunrise, sunset and the dial */
+#wx .dn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);align-items:end;gap:4px}
+#wx .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin-bottom:-1.1em}
+#wx #hilo{position:absolute;right:var(--px);top:clamp(10px,2vw,18px);display:grid;gap:2px;text-align:right}
+#wx #hilo b{font-size:1.45em;line-height:1.05}
+#wx #hi{color:var(--hot)}#wx #lo{color:#1f4a63}
+#wx #dial{display:block;width:100%;max-width:320px;margin:auto;order:2}
+#wx #dial text{font:400 16px var(--poster);letter-spacing:.03em;fill:var(--navy);text-anchor:middle}
+#wx .key{display:contents}
+#wx .key span{white-space:nowrap;order:1}
+#wx .key span:last-child{order:3;text-align:right}
+#wx .key b{display:block;font:400 clamp(20px,6.3vw,50px)/1.1 var(--poster);letter-spacing:.03em}
+
+/* Daylight */
+#wx .today{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);gap:clamp(8px,2vw,20px);align-items:center;text-align:center}
+#wx .today>svg:first-child{width:clamp(34px,10vw,104px);display:block}
+#wx .today .n{--fs:clamp(26px,7.4vw,66px);margin:3px 0 5px}
+#wx .today>div+div{border-left:2px solid #c98a2b;padding-left:clamp(8px,2vw,20px)}
+#wx #left{grid-column:1/-1;border-top:var(--line);padding-top:8px;font-weight:600}
+
+/* Season countdown and moon */
+#wx .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+#wx .since{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding-inline:8px;text-align:center;background:#17293be6;color:#fff}
+#wx .since>*{max-width:100%}
+#wx .since>svg:not(.ice){display:block;width:100%;height:auto}
+#wx .since .n{--fs:clamp(30px,9vw,72px);color:var(--gold)}
+#wx .since #cd{--fs:clamp(32px,10vw,80px)}
+#wx .hand{font:700 clamp(17px,4.6vw,32px)/1.15 Kalam,cursive}
+
+/* Temperature */
+#wx .temp{color:#fff;padding-block:8px}
+#wx .say{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:baseline;gap:10px}
+#wx #deg{--fs:clamp(28px,6vw,44px)}
+#wx #feel{text-align:right}
+#wx .bar{position:relative;height:14px;margin:10px 15px 8px;border-radius:9px;border:2px solid #fff;background:linear-gradient(90deg,#5c9fb0 25%,#9cc4b4 25% 50%,#f1d493 50% 75%,#d8662e 75%)}
+#wx .bar i{position:absolute;z-index:3;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--navy);transform:translate(-50%,-50%)}
+#wx .ticks{display:flex;justify-content:space-between;padding:0 4px;font-weight:600;font-size:14px;line-height:1}
+#wx .ticks span{width:22px;text-align:center}
+
+/* Tides */
+#wx .tide{display:flex;flex-direction:column}
+#wx #wave{display:block;width:calc(100% + 2*var(--px));margin:2px calc(-1*var(--px)) 0}
+#wx #wave text{font:600 1em var(--sans);text-anchor:middle}
+#wx #tnow{margin-top:8px;font-weight:600}
+#wx #water{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:var(--line);font-weight:600}
+#wx #water b{color:#0a4f86;font-size:1.45em;line-height:1}
+
+/* The week */
+#wx #week{display:none}
+body.wk #wx #week,body.al #wx .alr{display:block}
+body.wk #wx>:not(#sub,#week,.ice),body.al #wx>:not(#sub,.alr,.ice){display:none}
+#wx #week h2{margin-bottom:2px}
+#wx #week li{display:grid;grid-template-columns:clamp(42px,12vw,64px) minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:0 clamp(10px,3vw,22px);padding:8px 0;border-top:var(--line)}
+#wx #week li:first-child{border:0}
+#wx #week li svg{display:block;width:100%;height:auto}
+#wx #week .dy,#wx .alr li b{display:block;font:400 clamp(21px,5.6vw,32px)/1.1 var(--poster);letter-spacing:.03em}
+#wx #week .wd,#wx .alr li span{display:block}
+#wx #week .rg{display:grid;grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:6px;align-items:center;font-weight:700;font-size:1.12em}
+#wx #week .rg b:first-child{color:#1f4a63;text-align:right}
+#wx #week .rg b:last-child{color:var(--hot)}
+#wx #week .tr{position:relative;height:8px;border-radius:4px;background:#0a1c471f}
+#wx #week .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+#wx .top{display:grid;grid-template-columns:clamp(52px,14vw,78px) minmax(0,1fr);gap:clamp(12px,3vw,20px);align-items:center;margin:8px 0}
+#wx .top svg{display:block;width:100%}
+#wx .big{font:400 clamp(25px,7vw,42px)/1.05 var(--poster);letter-spacing:.03em}
+#wx .big.hot,#wx .alr li b{color:var(--hot)}
+#wx .alr li,#wx .ln{padding:9px 0;border-top:var(--line)}
+#wx .alr li.tn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+#wx .alr li.tn b{color:inherit}
+#wx .alr a{display:flex;align-items:center;min-height:44px;border-top:var(--line);color:var(--blue);font-weight:700}
+#wx.inl>:is(.card,.pair){animation:inl .26s ease-out}
+#wx.inr>:is(.card,.pair){animation:inr .26s ease-out}
+
+/* Phones set to large text */
+body.large #wx .dn,body.large #wx .today{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.large #wx #dial{order:0;grid-column:1/-1}
+body.large #wx .hd{margin-bottom:0;order:-1}
+body.large #wx .today>svg:first-child,body.large #wx #week .tr{display:none}
+body.large #wx #week li{grid-template-columns:clamp(42px,12vw,64px) minmax(0,1fr) auto}
+body.large #wx #week .rg{grid-template-columns:auto;gap:0;text-align:right}
+body.large #wx #week .rg b:last-child{order:-1}
+body.large #wx .top{grid-template-columns:minmax(0,1fr)}
+body.large #wx .top svg{width:64px}
+
+#wx .card{scroll-margin-top:62px}
+
+/* alerts and power on the Today page, parking under Parker River Refuge */
+#glance{display:flex;flex-direction:column}
+#glance #ga{order:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1f3b4f!important}
+#ax{order:2;background:#fffaf0;color:#0a1c47;padding:2px 14px 6px;border:1px solid #17293b}
+#glance.bad #ga{order:-2;background:#a83814!important}#glance.bad #ax{order:-1}
+#ga::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid #f7e6bd;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#ga[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+.alr{padding:8px 0 4px}#ax .alr+.alr{border-top:3px solid #17293b}
+.alr h3{color:#a83814;font-size:clamp(19px,5vw,26px);border:0;padding:0}
+.alr ul{margin:0;padding:0;list-style:none}
+.alr .top{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin:8px 0}.alr .top svg{display:block;width:100%}
+.alr .big{font:400 clamp(24px,6.6vw,34px)/1.05 Poster,"Arial Narrow",sans-serif;letter-spacing:.03em}
+.alr .big.hot,.alr li b,summary small.hot{color:#a83814}
+.alr li,.alr .ln{padding:9px 0;border-top:1px solid #0a1c4726}
+.alr li b{display:block;font:400 clamp(21px,5.6vw,30px)/1.1 Poster,"Arial Narrow",sans-serif;letter-spacing:.03em}.alr li span{display:block}
+.alr li.tn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.alr li.tn b{color:inherit}
+.alr a{display:flex;align-items:center;min-height:44px;border-top:1px solid #0a1c4726;color:#0a4f86;font-weight:700}
+body.large .alr .top{grid-template-columns:minmax(0,1fr)}body.large .alr .top svg{width:64px}
+
+.tabs .on::after{content:"";display:inline-block;width:9px;height:9px;margin-left:6px;border-radius:50%;background:#ff6a3d;vertical-align:.12em}
+#glance.off{display:none}
+#ax:not([hidden]){display:flex;flex-direction:column}#ax.pw .alr:first-child{order:1;border-top:3px solid #17293b}#ax.pw .alr+.alr{border-top:0}
