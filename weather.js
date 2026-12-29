@@ -187,7 +187,7 @@ let parkTag='parking info';
 function park(){
  const s=document.querySelector('[data-k=refuge] summary small');if(!s)return;const n=s.textContent.split(' · ').find(x=>/event/.test(x));s.textContent=[n,parkTag].filter(Boolean).join(' · ');s.classList.toggle('hot',parkTag!=='parking info');
 }
-window.Weather={park,show(n){document.body.classList.add('wxon');if(n!=null)go(n);refit()},hide(){document.body.classList.remove('wxon')},step:d=>go(pg+d)};
+window.Weather={park,show(n){document.body.classList.add('wxon');if(n!=null)go(n);refit()},hide(){document.body.classList.remove('wxon');refit()},step:d=>go(pg+d)};
 // The strip on the Today page: now, high and low, the next tide, the next sunrise or sunset, and any alert
 function glance(){
  const now=Date.now(),d=days().find(q=>q.d===iso(today)),fresh=!!wx&&ok(wx.temp)&&dayOf(wx.at)===today,v=fresh?wx.temp:d&&ok(d.hi)?d.hi:null;
@@ -236,8 +236,12 @@ async function load(){
 }
 // Icicles on the page and the temperature bar whenever the temperature shown is below 36
 let icy=false,wet=0,snowy=0,drawn=''; // wet and snowy: 1 when rain or snow is in today's forecast, 2 when it is heavy
+let stage={m:$('wx'),cards:'#wx .card:not([hidden])'};
 function ice(){
- const key=[icy,wet,snowy,...[...document.querySelectorAll('#wx,#wx .bar,#wx .card')].map(e=>e.clientWidth)].join();if(key===drawn)return;drawn=key;
+ const tdy=!$('p0').hidden;document.body.classList.toggle('tdy',tdy);
+ stage=tdy?{m:document.querySelector('main'),cards:'#glance:not([hidden]),#town:not([hidden]),#p0 .card'}:$('wx').hidden?null:{m:$('wx'),cards:'#wx .card:not([hidden])'};
+ if(!stage){drawn='';document.querySelectorAll('.ice').forEach(e=>e.remove());return}
+ const key=[tdy,icy,wet,snowy,...[stage.m,$('wx').querySelector('.bar'),...document.querySelectorAll(stage.cards)].map(e=>e.clientWidth)].join();if(key===drawn)return;drawn=key;
  document.querySelectorAll('.ice').forEach(e=>e.remove());document.body.classList.toggle('icy',icy);document.body.classList.toggle('wet',!!wet);document.body.classList.toggle('snowy',!!snowy);snow();rain();if(!icy)return;
  const rnd=dice(11),f=f1;
  const hang=(el,at,lo,hi,inset)=>{const W=el.clientWidth;if(!W)return;let x=inset,a='',b='',g='';
@@ -246,8 +250,8 @@ function ice(){
    b+=`M${f(m)} 0H${f(x+w+1)}C${f(x+w*.75)} ${f(h*.3)} ${f(m+1)} ${f(h*.6)} ${f(m)} ${f(h)}Z`;
    g+=`M${f(x+w*.3)} 1.5L${f(m-.8)} ${f(h*.55)}`;x+=w*(rnd()<.2?1.9:1)}
   el.insertAdjacentHTML('beforeend',`<svg class="ice" aria-hidden="true" height="${hi}" style="${at}"><path d="${a}" fill="#dff3fc" fill-opacity=".95"/><path d="${b}" fill="#8cc4e2" fill-opacity=".75"/><path d="${g}" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M${inset} 0H${W-inset}" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`)};
- hang($('wx'),'top:0',9,27,0);
- for(const c of document.querySelectorAll('#wx .card:not([hidden])'))hang(c,'top:100%',5,16,14);
+ hang(stage.m,'top:0',9,27,0);
+ for(const c of document.querySelectorAll(stage.cards))hang(c,'top:100%',5,16,14);
  hang(document.querySelector('.bar'),'top:calc(100% + 2px)',5,15,8);
 }
 // A bank of flat poster clouds along the top of the page
@@ -262,7 +266,7 @@ function snow(){
  const flake=(x,y,r)=>[0,60,120].map(a=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 ${-r}V${r}M${-r*.3} ${-r*.85}L0 ${-r*.5} ${r*.3} ${-r*.85}M${-r*.3} ${r*.85}L0 ${r*.5} ${r*.3} ${r*.85}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>`).join(''),dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`;
  const all=[flake(24,34,8),dot(74,22,2.4),flake(96,84,6),dot(44,92,2),dot(12,128,2.8),flake(64,150,8.5),dot(104,166,2.2),flake(20,204,6),dot(84,212,2.8),dot(50,196,1.8),dot(100,40,1.8),dot(30,66,2.4),flake(104,206,5.5),dot(66,60,2.6),dot(40,164,2.2)];
  $('snow').firstChild.style.backgroundImage=svgUrl(120,240,all.slice(0,snowy>1?15:9).join(''));
- const m=$('wx'),W=m.clientWidth;if(!W)return;
+ const m=stage.m,W=m.clientWidth;if(!W)return;
  if(!wet)clouds(m,W,rnd,'#7f929e','#a9b8c0','#d5dee2');
  const cap=(el,hi)=>{const w=el.clientWidth+(el.offsetWidth-el.clientWidth);if(!w)return;
   const pts=[];let x=0;while(x<w){pts.push([x,hi*(.45+rnd()*.55)]);x+=22+rnd()*30}pts.push([w,hi*.5]);
@@ -270,7 +274,7 @@ function snow(){
   for(let i=1;i<pts.length;i++){const[a,p]=pts[i-1],[b,q]=pts[i],c=(a+b)/2;top+=i===pts.length-1?`C${f(c)} ${f(B-p)} ${f(c)} ${f(B-q)} ${f(w-6)} ${f(B-q)}Q${f(w+3)} ${f(B-q)} ${f(w+2)} ${B}`:`C${f(c)} ${f(B-p)} ${f(c)} ${f(B-q)} ${f(b)} ${f(B-q)}`}
   let low='',y=w+2;while(y>-2){const g=Math.min(y+2,12+rnd()*18);low+=`q${f(-g/2)} ${f(3+rnd()*4)} ${f(-g)} 0`;y-=g}
   el.insertAdjacentHTML('beforeend',`<svg class="ice" aria-hidden="true" height="${B+8}" style="top:${-B-(el.clientTop||0)}px;left:${-(el.clientLeft||0)}px;width:${w}px"><path d="${top}${low}Z" fill="#bcd6e4"/><path d="${top}Z" fill="#fff"/></svg>`)};
- for(const c of document.querySelectorAll('#wx .card:not([hidden])'))cap(c,snowy>1?13:9);
+ for(const c of document.querySelectorAll(stage.cards))cap(c,snowy>1?13:9);
  cap(document.querySelector('.bar'),6);
 }
 // Rain clouds, falling rain behind the boxes, and drops hanging where the icicles would be
@@ -279,20 +283,22 @@ function rain(){
  const rnd=dice(5),f=f1;
  const ls=[[70,10,30],[34,48,42],[58,96,26],[20,130,36],[76,150,44],[44,196,28],[12,20,24],[66,214,20]].slice(0,wet>1?8:5);
  $('rain').firstChild.style.backgroundImage=svgUrl(80,240,ls.map(([x,y,h])=>[0,80].map(o=>`<path d="M${x+o} ${y}l${-h/3} ${h}M${x+o} ${y-240}l${-h/3} ${h}" stroke="#cfe6f0" stroke-width="2" stroke-linecap="round" opacity=".75"/>`).join('')).join(''));
- const m=$('wx'),W=m.clientWidth;if(!W)return;
+ const m=stage.m,W=m.clientWidth;if(!W)return;
  clouds(m,W,rnd,'#5c7484','#8aa2ae','#b9cad1');
  if(icy)return;
  const drop=(x,y,r)=>`<path d="M${f(x)} ${f(y)}C${f(x+r*.5)} ${f(y+r*1.1)} ${f(x+r)} ${f(y+r*1.5)} ${f(x+r)} ${f(y+r*2.2)}A${f(r)} ${f(r)} 0 0 1 ${f(x-r)} ${f(y+r*2.2)}C${f(x-r)} ${f(y+r*1.5)} ${f(x-r*.5)} ${f(y+r*1.1)} ${f(x)} ${f(y)}Z" fill="#9fd0e6"/><path d="M${f(x)} ${f(y)}C${f(x+r*.5)} ${f(y+r*1.1)} ${f(x+r)} ${f(y+r*1.5)} ${f(x+r)} ${f(y+r*2.2)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y+r*3.2)}Z" fill="#4f93b5"/><circle cx="${f(x-r*.4)}" cy="${f(y+r*2)}" r="${f(r*.28)}" fill="#fff"/>`;
  const hang=(el,at,inset,gap,max)=>{const w=el.clientWidth;if(!w)return;let x=inset+4,o='';while(x<w-inset-4){const r=2+rnd()*(max-2);o+=drop(x,rnd()<.3?4+rnd()*3:-r*.4,r);x+=gap*(.55+rnd()*.9)}
   el.insertAdjacentHTML('beforeend',`<svg class="ice" aria-hidden="true" height="20" style="${at}">${o}<path d="M${inset} 0H${w-inset}" stroke="#cfe9f4" stroke-width="3" stroke-linecap="round"/></svg>`)};
  const gap=wet>1?17:27;
- for(const c of document.querySelectorAll('#wx .card:not([hidden])'))hang(c,'top:100%',10,gap,4.6);
+ for(const c of document.querySelectorAll(stage.cards))hang(c,'top:100%',10,gap,4.6);
  hang(document.querySelector('.bar'),'top:calc(100% + 2px)',10,gap,4);
 }
+// Today's cards are rebuilt when listings, towns or weekends change: dress the new ones
+new MutationObserver(()=>{drawn='';refit()}).observe($('p0'),{childList:true});
 // Keep everything inside the visible screen, whatever the phone's text size
 const wide=e=>{const g=document.createRange();g.selectNodeContents(e);const b=g.getBoundingClientRect(),w=e.parentElement,c=getComputedStyle(w),o=w.getBoundingClientRect();return b.width>o.width-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-parseFloat(c.borderLeftWidth)-4};
 function fit(){
- const ns=[...document.querySelectorAll('#wx p.n')],b=document.body;if($('wx').hidden)return;for(const e of ns)e.style.fontSize='';
+ const ns=[...document.querySelectorAll('#wx p.n')],b=document.body;if($('wx').hidden)return ice();for(const e of ns)e.style.fontSize='';
  for(const e of ns)for(let z=.95;z>.4&&wide(e);z-=.05)e.style.fontSize=`calc(var(--fs)*${z})`;
  tides();ice();
 }
