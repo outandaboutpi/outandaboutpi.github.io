@@ -165,3 +165,12 @@ body.tdy.icy :is(main,#p0),body.tdy.wet :is(main,#p0){row-gap:20px}body.tdy.snow
 /* long place names take two lines; the refuge stacks its events and parking on the right */
 summary{text-wrap:balance}
 [data-k=refuge] summary small{margin-left:auto;text-align:right;line-height:1.25}[data-k=refuge] summary small span{display:block}[data-k=refuge] summary::after{margin-left:4px}
+
+/* Beside the lighthouse: Add to Home Screen in a phone's browser, otherwise Share with Friends. It lights as the beam swings round to it. */
+#bn{position:relative}.lh{position:absolute;right:1.8%;top:18%;width:18%;min-width:54px;max-width:112px;min-height:64px;padding:6px 2px;border:2px solid #a9b4ae;border-radius:10px;background:#17293be0;color:#d5dcd6;font:600 clamp(12px,3.2vw,16px)/1.1 "Source Sans 3",system-ui,sans-serif;text-align:center;cursor:pointer;animation:lit 6s linear infinite alternate}
+@keyframes lit{0%,59%{background:#17293be0;color:#d5dcd6;border-color:#a9b4ae;box-shadow:none}66%,100%{background:#f4b244;color:#17293b;border-color:#fffbe6;box-shadow:0 0 18px 4px #fffbe6b3}}
+.lh svg{display:block;width:22px;height:22px;margin:0 auto 3px}.lh svg,#hl svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hl svg{width:22px;height:22px;vertical-align:-4px;color:#0a4f86}
+#sb{justify-self:center;min-height:48px;padding:8px 22px;border-radius:24px;border:2px solid #f4b244;background:#17293b;color:#f7e6bd;font:600 1.05em/1.1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+#hs{position:relative;background:#fffaf0;border-radius:6px;padding:12px}#hs .hr{display:flex;flex-wrap:wrap;gap:8px}#hs button{min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid #17293b;background:#17293b;color:#f7e6bd;font:600 1em/1.1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}#hs #hn{background:none;border-color:transparent;color:#17293b;text-decoration:underline;text-underline-offset:3px}
+#hl{margin:6px 0 10px;padding:0;list-style:none;counter-reset:s}#hl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;counter-increment:s}#hl li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:#a83814;color:#fffaf0;font-weight:700;line-height:28px;text-align:center}
+@media (prefers-reduced-motion:reduce){.lh{background:#f4b244;color:#17293b;border-color:#fffbe6}}
