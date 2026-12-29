@@ -226,13 +226,13 @@ function add(p){
  wx=n;try{localStorage.setItem(KEEP,JSON.stringify(wx))}catch{}clearTimeout(soon);soon=setTimeout(temp,60); // feeds that arrive together are drawn once
 }
 async function load(){
- got=Date.now();
- try{const f=await Feeds.json('beachplum/data.json'),p={};if(f.water)p.water=f.water;if(f.power)p.power=f.power;if(f.days&&f.days.length)p.days=f.days;
+ got=Date.now();let saved=null; // the hourly file's forecast, shown only if the live one can't be reached
+ try{const f=await Feeds.json('beachplum/data.json'),p={};if(f.water)p.water=f.water;if(f.power)p.power=f.power;if(f.days&&f.days.length)saved=f.days;
   // a saved reading is used only until the live one arrives
   if(ok(f.at)&&!(wx&&wx.at>f.at)){p.temp=f.temp;p.text=f.text;p.at=f.at}if(f.alerts&&!(wx&&wx.alerts&&wx.alerts.at>f.alerts.at))p.alerts=f.alerts;add(p)}catch{}
  // closure notices from the Parker River refuge; a notice not confirmed for three days is dropped
  try{const f=await Feeds.json('refuge.json');add({refuge:ok(f.at)&&Date.now()-f.at<3*D?f:null})}catch{}
- for(const k of['now','days','alerts'])Feeds[k]().then(add).catch(()=>{});
+ for(const k of['now','days','alerts'])Feeds[k]().then(add).catch(()=>{if(k==='days'&&saved)add({days:saved})});
 }
 // Icicles on the page and the temperature bar whenever the temperature shown is below 36
 let icy=false,wet=0,snowy=0,drawn=''; // wet and snowy: 1 when rain or snow is in today's forecast, 2 when it is heavy
