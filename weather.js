@@ -185,7 +185,7 @@ function go(n){
 // The note beside Parker River Refuge on the Places page
 let parkTag='parking info';
 function park(){
- const s=document.querySelector('[data-k=refuge] summary small');if(!s)return;const n=s.textContent.split(' · ').find(x=>/event/.test(x));s.textContent=[n,parkTag].filter(Boolean).join(' · ');s.classList.toggle('hot',parkTag!=='parking info');
+ const s=document.querySelector('[data-k=refuge] summary small');if(!s)return;s.dataset.n??=s.textContent;s.replaceChildren(...[s.dataset.n,parkTag].filter(Boolean).map(t=>make('span',t)));s.classList.toggle('hot',parkTag!=='parking info');
 }
 window.Weather={park,show(n){document.body.classList.add('wxon');if(n!=null)go(n);refit()},hide(){document.body.classList.remove('wxon');refit()},step:d=>go(pg+d)};
 // The strip on the Today page: now, high and low, the next tide, the next sunrise or sunset, and any alert

@@ -161,3 +161,7 @@ main,#town,#p0 .card,#glance{position:relative}
 #glance{overflow:visible}#glance #ga,#ax{border-radius:0 0 6px 6px}#glance #ga[aria-expanded=true]{border-radius:0}#glance.bad #ga{border-radius:6px 6px 0 0}#glance.bad #ax{border-radius:0}
 body.tdy.icy main{padding-top:34px}body.tdy:is(.wet,.snowy) main{padding-top:44px}
 body.tdy.icy :is(main,#p0),body.tdy.wet :is(main,#p0){row-gap:20px}body.tdy.snowy :is(main,#p0){row-gap:28px}
+
+/* long place names take two lines; the refuge stacks its events and parking on the right */
+summary{text-wrap:balance}
+[data-k=refuge] summary small{margin-left:auto;text-align:right;line-height:1.25}[data-k=refuge] summary small span{display:block}[data-k=refuge] summary::after{margin-left:4px}
