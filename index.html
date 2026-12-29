@@ -2,12 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Out &amp; About</title>
 <meta name="description" content="Things to do near Plum Island, Newburyport, Ipswich and Portsmouth: music, shows, films, hikes, museums and markets, updated every morning.">
-<meta name="build" content="be7ef4534e8f">
+<meta name="build" content="01714058fd1b">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Out &amp; About"><meta property="og:description" content="What’s on near Plum Island, Newburyport, Ipswich and Portsmouth."><meta property="og:image" content="https://outandaboutpi.github.io/thumb.png"><meta property="og:url" content="https://outandaboutpi.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Out &amp; About"><meta name="theme-color" content="#17293b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" href="bebas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 @font-face{font-family:Poster;src:url(bebas.woff2) format("woff2");font-display:swap}
@@ -51,12 +52,14 @@ button.nm{display:block;width:100%;text-align:left;font:700 1.06em/1.2 "Source S
 <main><p id="old" role="status" hidden></p><div id="town" hidden><button type="button" aria-expanded="false" aria-controls="tw"></button><div class="hm"><button type="button" id="home" aria-pressed="false">Close to home</button></div><div class="chips" id="tw" role="group" aria-label="Towns" hidden></div></div><section id="p0" role="tabpanel" aria-labelledby="t0"><div class="card msg">Loading…</div></section>
 <section id="p1" role="tabpanel" aria-labelledby="t1" hidden><div class="chips" role="group" aria-label="Show only"></div><div id="up" style="display:grid;gap:12px"></div></section>
 <section id="p2" role="tabpanel" aria-labelledby="t2" hidden></section></main></div>
-<script src="cal.js?v=be7ef4534e8f"></script>
+<script src="cal.js?v=01714058fd1b"></script>
 <script>{
 const $=i=>document.getElementById(i),D=864e5,L={},TZ='America/New_York';let stars=null,sync=null,pg=0,cat='all',ready=false;
-const ymd=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms);
-let t0=ymd(Date.now());const add=(d,n)=>new Date(Date.parse(d+'T12:00Z')+n*D).toISOString().slice(0,10),fmt=(d,o)=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{...o,timeZone:'UTC'});
+// date formatters are slow to make, so each kind is made once and kept
+const YMD=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}),ymd=ms=>YMD.format(ms),FM={};
+let t0=ymd(Date.now());const add=(d,n)=>new Date(Date.parse(d+'T12:00Z')+n*D).toISOString().slice(0,10),fmt=(d,o)=>(FM[JSON.stringify(o)]??=new Intl.DateTimeFormat('en-US',{...o,timeZone:'UTC'})).format(new Date(d+'T12:00Z'));
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const button=(x,f,c)=>{const b=mk('button',c,x);b.type='button';b.onclick=f;return b},outside=(x,u)=>{const a=mk('a','',x);a.href=u;a.target='_blank';a.rel='noopener';return a};
 function wicon(w){
  const ray=(x,y,r)=>{let o='';for(let i=0;i<8;i++){const q=i*Math.PI/4,c=Math.cos(q),z=Math.sin(q);o+=`M${(x+c*(r+3)).toFixed(1)} ${(y+z*(r+3)).toFixed(1)}L${(x+c*(r+7)).toFixed(1)} ${(y+z*(r+7)).toFixed(1)}`}return`<circle cx="${x}" cy="${y}" r="${r}" fill="#e39a35"/><path d="${o}" stroke="#c4502a" stroke-width="2.500" stroke-linecap="round"/>`};
  const cloud=(x,y,k,a,b)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M8 24A8 8 0 0 1 9 8 11 11 0 0 1 30 6 9 9 0 0 1 32 24Z" fill="${a}"/><path d="M8 24A8 8 0 0 1 4 9Q10 18 38 19A9 9 0 0 1 32 24Z" fill="${b}"/></g>`;
@@ -86,9 +89,9 @@ const SRC=[
 const OK=/^https:\/\/(www\.)?(thetrustees\.org|firehouse\.org|blueoceanhall\.com|ciderhill\.com|newburyport\.com|thenewburyportfarmersmarket\.org|newburyhistory\.org|themusichall\.org|strawberybanke\.org|riptidepi\.com|jimmysoncongress\.com|fws\.gov|newburyportmovies\.com|parkerriver\.org|events\.humanitix\.com|mill77brewing\.com|nbptbrewing\.com|sunsetclubpi\.com|plumfest\.org|yankeehomecoming\.com|thegrog\.com|eventbrite\.com|hamptonbeach\.org|mysalisburybeach\.com)\//;
 const CATS=[['all','All'],['music','Music'],['show','Shows & Talks'],['film','Films'],['out','Outdoors'],['muse','Museums & Farms'],['saved','★ Saved']];
 // one entry per event, with only the dates still ahead
-function items(s){const d=L[s.k];return(d&&Array.isArray(d.items)?d.items:[]).filter(q=>q&&q.n).map(q=>({n:String(q.n).slice(0,80),p:s.p(String(q.p||'')).slice(0,80),u:OK.test(q.u)?q.u:s.k==='riptide'?'https://www.riptidepi.com/':'',c:CATS.some(z=>z[0]===q.c)?q.c:s.c,k:s.k+'|'+String(q.n).slice(0,80),
+function items(s){const d=L[s.k];return(d&&Array.isArray(d.items)?d.items:[]).filter(q=>q&&q.n).map(q=>({n:String(q.n).slice(0,80),p:s.p(String(q.p||'')).slice(0,80),u:OK.test(q.u)?q.u:s.k==='riptide'?'https://www.riptidepi.com/':'',c:CATS.some(z=>z[0]===q.c)?q.c:s.c,s:s.k,k:s.k+'|'+String(q.n).slice(0,80),
  ds:(Array.isArray(q.dates)?q.dates:[q]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.d>=t0).sort((a,b)=>a.d<b.d?-1:1)})).filter(q=>q.ds.length)}
-const all=()=>SRC.flatMap(items),by=(a,b)=>a.d<b.d?-1:a.d>b.d?1:start(a.t)-start(b.t);
+let kept=null;const all=()=>kept??=SRC.flatMap(items),by=(a,b)=>a.d<b.d?-1:a.d>b.d?1:start(a.t)-start(b.t);
 const day=d=>d===t0?'Today, '+fmt(d,{month:'short',day:'numeric'}):d===add(t0,1)?'Tomorrow, '+fmt(d,{month:'short',day:'numeric'}):fmt(d,{weekday:'long',month:'short',day:'numeric',...(d>add(t0,200)?{year:'numeric'}:{})});
 const KI={film:['#5d3a56','<rect x="6.500" y="8.500" width="15" height="11" rx="1.500" fill="#fffaf0"/><path d="M12 11l5 3-5 3z" fill="#5d3a56"/>','Film'],
  music:['#c4502a','<path d="M11 17V8l8-2v9" fill="none" stroke="#fffaf0" stroke-width="2"/><ellipse cx="9" cy="17.500" rx="2.800" ry="2.200" fill="#fffaf0"/><ellipse cx="17" cy="15.500" rx="2.800" ry="2.200" fill="#fffaf0"/>','Music'],
@@ -104,7 +107,7 @@ const HOME=['plum','nbpt','ames'],isHome=()=>tw.length===3&&HOME.every(k=>tw.inc
 const pick=v=>{tw=v;try{localStorage.setItem(TS,JSON.stringify(tw))}catch{}towns();weekend();coming()};
 function towns(){
  const have=new Set(all().map(townOf)),b=$('town').firstElementChild;$('home').setAttribute('aria-pressed',isHome());b.textContent=isHome()?'Nearby towns only':tw.length?'Only '+ORD.filter(k=>tw.includes(k)).map(tname).join(', '):'Showing all towns';
- $('tw').replaceChildren(...['',...ORD.filter(k=>have.has(k)||tw.includes(k))].map(k=>{const e=mk('button','',k?tname(k):'All towns');e.type='button';e.setAttribute('aria-pressed',k?tw.includes(k):!tw.length);e.onclick=()=>{pick(!k?[]:tw.includes(k)?tw.filter(x=>x!==k):[...tw,k]);const n=[...$('tw').children].find(x=>x.textContent===e.textContent);if(n)n.focus({preventScroll:true})};return e}));
+ $('tw').replaceChildren(...['',...ORD.filter(k=>have.has(k)||tw.includes(k))].map(k=>{const e=button(k?tname(k):'All towns',()=>{pick(!k?[]:tw.includes(k)?tw.filter(x=>x!==k):[...tw,k]);const n=[...$('tw').children].find(x=>x.textContent===e.textContent);if(n)n.focus({preventScroll:true})});e.setAttribute('aria-pressed',k?tw.includes(k):!tw.length);return e}));
  $('town').hidden=!ready||pg===2}
 $('home').onclick=()=>pick(isHome()?[]:[...HOME]);
 $('town').firstElementChild.onclick=e=>{const o=$('tw').hidden;$('tw').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
@@ -115,12 +118,12 @@ function calendar(q,d,t,act){
  const old=act.querySelector('.cal');if(old){old.remove();return}
  const T=times(t),c=mk('div','cal');let i=0;act.append(c);
  const go=()=>{c.replaceChildren();
-  if(T.length>1){c.append(mk('span','','Which showing?'));T.forEach((x,j)=>{const b=mk('button','',clock(x.s));b.type='button';b.setAttribute('aria-pressed',j===i);b.onclick=()=>{i=j;go();c.querySelectorAll('button')[j].focus({preventScroll:true})};c.append(b)})}
+  if(T.length>1){c.append(mk('span','','Which showing?'));T.forEach((x,j)=>{const b=button(clock(x.s),()=>{i=j;go();c.querySelectorAll('button')[j].focus({preventScroll:true})});b.setAttribute('aria-pressed',j===i);c.append(b)})}
   c.append(mk('span','',T.length>1?'Add it to:':'Add to which calendar?'));
   const {x,z,A,B,d8,e8,place,note,file}=entry(q,d,t,i);
   // each showing has its own small calendar file; opening it is what makes an iPhone or Mac offer to add it
   if(!/Android/i.test(navigator.userAgent)){const a=mk('a','ask',/iPhone|iPad/i.test(navigator.userAgent)||navigator.maxTouchPoints>1?'iPhone':'Apple');a.href='cal/'+file;c.append(a)}
-  const link=(n,h)=>{const a=mk('a','',n);a.href=h;a.target='_blank';a.rel='noopener';c.append(a)},Q=o=>Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  const link=(n,h)=>c.append(outside(n,h)),Q=o=>Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
   link('Google','https://calendar.google.com/calendar/render?'+Q({action:'TEMPLATE',text:q.n,dates:x?z(A)+'/'+z(B):d8+'/'+e8,location:place,details:note}));
   link('Outlook','https://outlook.office.com/calendar/0/deeplink/compose?'+Q({path:'/calendar/action/compose',rru:'addevent',subject:q.n,startdt:x?new Date(A).toISOString():d,enddt:x?new Date(B).toISOString():add(d,1),...(x?{}:{allday:'true'}),location:place,body:note}))};
  go()}
@@ -133,26 +136,26 @@ async function send(q,d,t,box){
 }
 function row(q,d,t,more){
  const own=q.ds.find(x=>x.d===d);if(own&&OK.test(own.u))q={...q,u:own.u};// some repeats have a page for each date
- const o=mk('div','eo'),b=mk('div','bd'),n=mk('button','nm',q.n),id='dr'+ ++dr;n.type='button';n.setAttribute('aria-expanded',false);n.setAttribute('aria-controls',id);
+ const o=mk('div','eo'),b=mk('div','bd'),n=button(q.n,null,'nm'),id='dr'+ ++dr;n.setAttribute('aria-expanded',false);n.setAttribute('aria-controls',id);
  b.append(n);if(q.p)b.append(mk('span','',q.p));if(more)b.append(mk('span','',more));
  const tm=mk('time','',String(t||'See details').slice(0,14)),k=KI[q.c];if(k){const g=mk('span');g.innerHTML=`<svg class="ki" viewBox="0 0 28 28" role="img" aria-label="${k[2]}"><circle cx="14" cy="14" r="14" fill="${k[0]}"/>${k[1]}</svg>`;tm.append(g.firstChild)}
  const act=mk('div','act');act.id=id;act.hidden=true;
- n.onclick=()=>{const op=act.hidden;if(op&&!act.children.length){const link=(x,u)=>{const a=mk('a','',x);a.href=u;a.target='_blank';a.rel='noopener';act.append(a)};
-   link('Details & tickets',q.u||(/^riptide\|/.test(q.k)?'https://www.riptidepi.com/':'https://newburyport.com/events-in-newburyport/'));link('Directions',mapq(q));const cb=mk('button','','Add to calendar');cb.type='button';cb.onclick=()=>calendar(q,d,t,act);act.append(cb);const s=mk('button','send','Send to a friend');s.type='button';s.onclick=()=>send(q,d,t,act);act.append(s)}
+ n.onclick=()=>{const op=act.hidden;if(op&&!act.children.length){
+   act.append(outside('Details & tickets',q.u||'https://newburyport.com/events-in-newburyport/'),outside('Directions',mapq(q)),button('Add to calendar',()=>calendar(q,d,t,act)),button('Send to a friend',()=>send(q,d,t,act),'send'))}
   act.hidden=!op;n.setAttribute('aria-expanded',op)};
  o.append(tm,b);o.onclick=e=>{if(!e.target.closest('button,a,.act'))n.click()};
- {const s=mk('button','star'),sk=q.k+'|'+d,on=!!stars[sk];s.type='button';s.dataset.k=sk;s.setAttribute('aria-pressed',on);s.setAttribute('aria-label','Save '+q.n+', '+day(d));s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z"/></svg>';s.onclick=()=>star(sk);o.append(s)}
+ {const sk=q.k+'|'+d,on=!!stars[sk],s=button(null,()=>star(sk),'star');s.dataset.k=sk;s.setAttribute('aria-pressed',on);s.setAttribute('aria-label','Save '+q.n+', '+day(d));s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z"/></svg>';o.append(s)}
  o.append(act);return o}
 const also=q=>{const z=q.ds.length-1;if(z>5&&q.ds[z].d===add(q.ds[0].d,z))return 'Through '+fmt(q.ds[z].d,{month:'short',day:'numeric'});let mo='';return q.ds.length>1?'Also '+q.ds.slice(1,6).map(x=>{const a=fmt(x.d,{month:'short',day:'numeric'}),[m,n]=a.split(' '),o=m===mo?n:a;mo=m;return o+(x.t&&x.t!==q.ds[0].t?' ('+x.t+')':'')}).join(', ')+(z>5?' and more':''):''};
 function grouped(rows,tag){const out=[];let last='',c;for(const r of rows){if(r.d!==last){last=r.d;c=mk('div','card');c.append(mk(tag,'',day(r.d)));out.push(c)}c.append(r.e)}return out}
 let wo=0;
 function weekend(){
- const wd=new Date(t0+'T12:00Z').getUTCDay(),fri=add(t0,wd===0?-2:wd>4?5-wd:5-wd),span=n=>[n?add(fri,7*n):fri<t0?t0:fri,add(fri,7*n+2)],[a,z]=span(wo),rows=[],now=[],mid=[],nf=add(t0,(12-wd)%7||7),mine=all().filter(near),tail=tw.length?' in the towns you picked.':'.';
+ const wd=new Date(t0+'T12:00Z').getUTCDay(),fri=add(t0,wd?5-wd:-2),span=n=>[n?add(fri,7*n):fri<t0?t0:fri,add(fri,7*n+2)],[a,z]=span(wo),rows=[],now=[],mid=[],nf=add(t0,(12-wd)%7||7),mine=all().filter(near),tail=tw.length?' in the towns you picked.':'.';
  for(const q of mine)for(const x of q.ds){if(!wo&&x.d===t0)now.push({d:x.d,t:x.t,e:row(q,x.d,x.t)});else if(x.d>=a&&x.d<=z)rows.push({d:x.d,t:x.t,e:row(q,x.d,x.t)});else if(!wo&&wd<4&&x.d>t0&&x.d<nf)mid.push({d:x.d,t:x.t,e:row(q,x.d,x.t)})}
  const cs=grouped(rows.sort(by),'h2'),ms=grouped(mid.sort(by),'h2'),td=grouped(now.sort(by),'h2');if(!wo&&!td.length){const c=mk('div','card');c.append(mk('h2','',day(t0)),mk('p','sum','Nothing listed for today'+tail));td.push(c)}
  const both=[...(wo?[]:td.map(c=>[t0,c])),...[...new Set(mid.map(r=>r.d))].map((d,i)=>[d,ms[i]]),...[...new Set(rows.map(r=>r.d))].map((d,i)=>[d,cs[i]])];
  for(const[d,c]of both){const f=(L.weather&&Array.isArray(L.weather.days)?L.weather.days:[]).find(q=>q&&q.d===d);if(f&&typeof f.hi==='number'){const s=mk('span','fc');s.innerHTML=wicon(String(f.w||''));s.append(`${String(f.w||'').slice(0,16)} ${Math.round(f.hi)}°`);c.firstChild.append(s)}}
- const nav=mk('div','wn'),btn=(n,x)=>{const b=mk('button','',x);b.type='button';b.onclick=()=>{wo=n;weekend();scrollTo(0,0)};nav.append(b)},lab=n=>{const[x,y]=[add(fri,7*n),add(fri,7*n+2)],m=d=>fmt(d,{month:'short'}),e=d=>fmt(d,{day:'numeric'});return`${m(x)} ${e(x)}–${m(x)===m(y)?'':m(y)+' '}${e(y)}`};
+ const nav=mk('div','wn'),btn=(n,x)=>nav.append(button(x,()=>{wo=n;weekend();scrollTo(0,0)})),lab=n=>{const[x,y]=[add(fri,7*n),add(fri,7*n+2)],m=d=>fmt(d,{month:'short'}),e=d=>fmt(d,{day:'numeric'});return`${m(x)} ${e(x)}–${m(x)===m(y)?'':m(y)+' '}${e(y)}`};
  if(wo)btn(wo-1,wo===1?'‹ This weekend':'‹ '+lab(wo-1));if(wo<4)btn(wo+1,(wo?'':'Next weekend, ')+lab(wo+1)+' ›');
  document.querySelector('.tabs').children[0].textContent=wo?'Weekend':'Today';
  const left=wo||add(fri,2)>t0,hd=!wo&&left?mk('h2','sec',t0>=fri?'Rest of the Weekend':'This Weekend, '+lab(0)):null;
@@ -160,7 +163,7 @@ function weekend(){
  $('p0').replaceChildren(...(!ready?[mk('div','card msg','Loading…')]:[...(wo?[]:td),...(ms.length?[mk('h2','sec','This Week'),...ms]:[]),...(hd?[hd]:[]),...(cs.length?cs:left?[mk('div','card msg','Nothing is listed for '+(wo?'that':'this')+' weekend yet'+tail)]:[])]),...(ready?[nav]:[]),...(at?[mk('p','ft',`Listings updated ${fmt(ymd(at),{month:'long',day:'numeric'})}. Check with the place before you go.`)]:[]));
 }
 function coming(){
- $('p1').firstElementChild.replaceChildren(...CATS.map(([k,n])=>{const b=mk('button','',n);b.type='button';b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;coming()};return b}));
+ $('p1').firstElementChild.replaceChildren(...CATS.map(([k,n],i)=>{const b=button(n,()=>{cat=k;coming();$('p1').firstElementChild.children[i].focus({preventScroll:true})});b.setAttribute('aria-pressed',k===cat);return b}));
  const lim=add(t0,cat==='saved'?400:45),rows=all().filter(q=>cat==='saved'||near(q)).filter(q=>cat==='all'||cat==='saved'||q.c===cat).flatMap(q=>q.ds.filter(x=>x.d<=lim&&(cat!=='saved'||stars[q.k+'|'+x.d])).map(x=>({d:x.d,t:x.t,e:row(q,x.d,x.t)}))).sort(by);
  $('up').replaceChildren(...(rows.length?grouped(rows,'h2'):[mk('div','card msg',cat==='saved'?'Tap the star beside anything you like, and it will be here.':'Nothing listed right now'+(tw.length?' in the towns you picked.':'.'))]));
 }
@@ -183,7 +186,7 @@ const G=[
  {k:'ports',n:'Portsmouth Music & Shows',f:q=>q.s==='portsmouth',l:[['The Music Hall','https://www.themusichall.org/calendar'],['Jimmy’s','https://jimmysoncongress.com/tickets/']]},
  {k:'stage',n:'Concerts & Theaters',f:()=>true,l:[['Firehouse','https://firehouse.org/events/'],['Blue Ocean','https://www.blueoceanhall.com/']]}];
 function places(){
- const open=new Set([...$('p2').querySelectorAll('details[open]')].map(e=>e.dataset.k));let rest=SRC.flatMap(s=>items(s).map(q=>({...q,s:s.k})));
+ const open=new Set([...$('p2').querySelectorAll('details[open]')].map(e=>e.dataset.k));let rest=all();
  $('p2').replaceChildren(...G.map((g,i)=>{
   const mine=rest.filter(g.f);rest=rest.filter(q=>!g.f(q));
   const q=mine.map(q=>({d:q.ds[0].d,t:q.ds[0].t,e:row({...q,p:g.k==='riptide'?q.p.replace(/^Riptide, Plum Island(\. )?/,''):g.k==='cider'?'':q.p},q.ds[0].d,q.ds[0].t,also(q))})).sort(by);
@@ -193,9 +196,9 @@ function places(){
   if(g.k==='riptide'){const nm=add(t0,8),m=(L.riptide||{}).months;if(!(Array.isArray(m)&&m.includes(nm.slice(0,7))))notes.push(`The ${fmt(nm,{month:'long'})} band list isn’t posted yet.`)}
   if(g.m)notes.push(g.m);const nt=g.d&&(L[g.d]||{}).note;if(nt)notes.push(String(nt).slice(0,180));
   for(const n of notes)d.append(mk('p','sum',n));
-  const l=mk('p','lk',g.l.length>1&&!['grog','hampton'].includes(g.k)?'Full calendars: ':'');g.l.forEach(([n,u],j)=>{if(j)l.append(' · ');const a=mk('a','',n);a.href=u;a.target='_blank';a.rel='noopener';l.append(a)});d.append(l);return d}));
+  const l=mk('p','lk',g.l.length>1&&!['grog','hampton'].includes(g.k)?'Full calendars: ':'');g.l.forEach(([n,u],j)=>{if(j)l.append(' · ');l.append(outside(n,u))});d.append(l);return d}));
 }
-function draw(){t0=ymd(Date.now());for(const q of all())if(stars[q.k]){for(const x of q.ds)stars[q.k+'|'+x.d]=1;delete stars[q.k];try{localStorage.setItem(LS,JSON.stringify(stars))}catch{}if(sync)sync()}stale();towns();weekend();coming();places()}
+function draw(){t0=ymd(Date.now());kept=null;for(const q of all())if(stars[q.k]){for(const x of q.ds)stars[q.k+'|'+x.d]=1;delete stars[q.k];try{localStorage.setItem(LS,JSON.stringify(stars))}catch{}if(sync)sync()}stale();towns();weekend();coming();places()}
 const LS='outandabout.stars';try{stars=JSON.parse(localStorage.getItem(LS)||'{}')}catch{}if(!stars||typeof stars!=='object')stars={};
 function star(k){
  const next={...stars};if(next[k])delete next[k];else next[k]=1;stars=next;
@@ -210,19 +213,24 @@ addEventListener('touchend',e=>{if(!one||e.touches.length)return;const q=e.chang
 // the phone's larger-text setting: put the time above the name when it is on
 const fit=()=>{const p=$('probe');document.body.classList.toggle('large',p.getBoundingClientRect().width/p.dataset.w>1.22)};fit();addEventListener('resize',fit);addEventListener('pageshow',fit);
 new IntersectionObserver(q=>{const e=q[q.length-1],v=e.intersectionRect,f=e.boundingClientRect,k=v.width/f.width;$('wrap').style.cssText=k>.5&&k<.985&&v.left-f.left<2?`margin-left:0;width:${Math.floor(v.width)}px`:''},{threshold:[...Array(51).keys()].map(i=>i/50)}).observe($('strip'));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ymd(Date.now())!==t0)draw()});
 weekend();coming();places();
 // The listings come as a file with the page, so they show for everyone
-const take=(k,v)=>{if(v&&(!L[k]||(+v.at||0)>=(+L[k].at||0))){L[k]=v;return true}};
+const take=(k,v)=>{if(v&&(!L[k]||(+v.at||0)>=(+L[k].at||0))){L[k]=v;kept=null;return true}};
 const KEYS=['weather',...SRC.map(s=>s.k)];const fail=()=>{if(!ready){ready=true;$('p0').replaceChildren(mk('div','card msg','The list didn’t load. Close the page and open it again.'))}};
-fetch('lists.json',{cache:'no-cache'}).then(q=>{if(!q.ok)throw 0;return q.json()}).then(j=>{for(const k of KEYS)take(k,j[k]);ready=true;draw()}).catch(fail);
+const BUILD=document.querySelector('meta[name=build]').content;let got=0,seen='',late=false;
+// never redraw or reload while an event is open; what came in meanwhile is shown on the next return
+const busy=()=>document.querySelector('.nm[aria-expanded=true]');
+async function lists(){
+ const q=await fetch('lists.json',{cache:'no-cache'});if(!q.ok)throw 0;const t=await q.text();
+ if(t!==seen){const j=JSON.parse(t);seen=t;for(const k of KEYS)if(j[k]&&JSON.stringify(j[k])!==JSON.stringify(L[k]))late=take(k,j[k])||late}
+ if(!ready||late&&!busy()){ready=true;late=false;draw()}}
 // Opened from the Home Screen, the page can sit in memory for days or come from the phone's saved copy.
-// So on opening and on every return, look for a newer page and newer listings, and never reload while an event is open.
-let got=0,seen='';const BUILD=document.querySelector('meta[name=build]').content;
-async function fresh(){if(document.hidden||Date.now()-got<2e4)return;got=Date.now();
+// So on opening and on every return, look for a newer page and newer listings.
+async function fresh(back){if(document.hidden||Date.now()-got<2e4)return;got=Date.now();
  try{const h=await(await fetch(location.pathname+location.search,{cache:'no-cache'})).text(),b=(h.match(/<meta name="build" content="(\w+)"/)||[])[1];
-  if(b&&b!==BUILD&&!document.querySelector('.nm[aria-expanded=true]')&&sessionStorage.getItem('outandabout.build')!==b){sessionStorage.setItem('outandabout.build',b);sessionStorage.setItem('outandabout.tab',pg);location.reload();return}}catch{}
- try{const q=await fetch('lists.json',{cache:'no-cache'});if(!q.ok)return;const t=await q.text();if(t===seen)return;const j=JSON.parse(t);seen=t;let n=false;for(const k of KEYS)if(j[k]&&JSON.stringify(j[k])!==JSON.stringify(L[k]))n=take(k,j[k])||n;if(n&&!document.querySelector('.nm[aria-expanded=true]')){ready=true;draw()}}catch{}}
+  if(b&&b!==BUILD&&!busy()&&sessionStorage.getItem('outandabout.build')!==b){sessionStorage.setItem('outandabout.build',b);sessionStorage.setItem('outandabout.tab',pg);location.reload();return}}catch{}
+ if(back)try{await lists()}catch{}}
 try{const n=sessionStorage.getItem('outandabout.tab');sessionStorage.removeItem('outandabout.tab');if(+n)go(+n)}catch{}
-fresh();document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
+lists().catch(fail);fresh();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(ymd(Date.now())!==t0)draw();fresh(true)});addEventListener('pageshow',e=>{if(e.persisted)fresh(true)});
 }</script></body></html>

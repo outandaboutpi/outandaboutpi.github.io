@@ -9,7 +9,8 @@ function times(t){
  for(let i=M.length-1;i>=0;i--)if(!M[i].a){const nx=M[i+1];M[i].a=nx?(nx.a==='p'&&nx.h<M[i].h&&rng?'a':nx.a):'p'}
  const v=M.map(x=>(x.h+(x.a==='p'?12:0))*60+x.m);if(rng)return[{s:v[0],e:v[1]<=v[0]?v[1]+1440:v[1]}];return v.map(s=>({s}))}
 const clock=n=>{n%=1440;const h=Math.floor(n/60);return`${h%12||12}${n%60?':'+String(n%60).padStart(2,'0'):''} ${h<12?'AM':'PM'}`};
-const utc=(d,n)=>{const g=Date.parse(d+'T00:00Z')+n*6e4,f=x=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(x).replace(/\D/g,'');for(const o of[4,5])if(f(g+o*36e5)===new Date(g).toISOString().slice(0,16).replace(/\D/g,''))return g+o*36e5;return g+5*36e5};
+const F=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const utc=(d,n)=>{const g=Date.parse(d+'T00:00Z')+n*6e4,f=x=>F.format(x).replace(/\D/g,'');for(const o of[4,5])if(f(g+o*36e5)===new Date(g).toISOString().slice(0,16).replace(/\D/g,''))return g+o*36e5;return g+5*36e5};
 const z=n=>new Date(n).toISOString().replace(/[-:]|\.\d+/g,'');
 // q = {n: name, p: place, u: page, k: 'source|name'}, d = date, t = listed time, i = which showing
 function entry(q,d,t,i=0){
