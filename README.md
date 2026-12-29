@@ -10,3 +10,5 @@ Things to do near Plum Island, plus island weather, tides, alerts, power and ref
 - `cal/`: one calendar file per showing, written by `node make-calendar.js` after `lists.json` changes.
 
 After changing `index.html`, `weather.js`, `weather.css`, `feeds.js` or `cal.js`, change the build code everywhere it appears in `index.html`, so open copies on phones pick up the new page.
+
+Visits are counted with GoatCounter (outandaboutpi.goatcounter.com). Five quick taps on the lighthouse picture leave a device out of the count.
