@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270220-480-joppa-in-search-of-rare-birds@outandaboutpi.github.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270220T130000Z
+DTEND:20270220T220000Z
+SUMMARY:In Search of Rare Birds
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 8 AM–5 PM\nCheck with the place before you go
+ .\nhttps://www.massaudubon.org/programs/joppa-flats/105251-in-search-of
+ -rare-birds
+URL:https://www.massaudubon.org/programs/joppa-flats/105251-in-search-of
+ -rare-birds
+END:VEVENT
+END:VCALENDAR

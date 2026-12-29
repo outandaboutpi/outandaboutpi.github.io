@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270213-600-joppa-eagle-fest-guided-bald-eagle-tours@outandaboutpi.
+ github.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270213T150000Z
+DTEND:20270213T200000Z
+SUMMARY:Eagle Fest: Guided Bald Eagle Tours
+LOCATION:Parker River National Wildlife Refuge\, Newburyport\, MA
+DESCRIPTION:Listed time: 10 AM–3 PM\nCheck with the place before you g
+ o.\nhttps://www.massaudubon.org/programs/joppa-flats/105199-eagle-fest-
+ guided-bald-eagle-tours
+URL:https://www.massaudubon.org/programs/joppa-flats/105199-eagle-fest-g
+ uided-bald-eagle-tours
+END:VEVENT
+END:VCALENDAR

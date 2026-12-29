@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270102-660-joppa-coastal-winter-wildlife@outandaboutpi.github.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270102T160000Z
+DTEND:20270102T183000Z
+SUMMARY:Coastal Winter Wildlife
+LOCATION:Salisbury Beach State Reservation\, Salisbury\, MA
+DESCRIPTION:Listed time: 11 AM–1:30 PM\nCheck with the place before yo
+ u go.\nhttps://www.massaudubon.org/programs/joppa-flats/104960-the-wond
+ er-and-the-wow-coastal-winter-wildlife
+URL:https://www.massaudubon.org/programs/joppa-flats/104960-the-wonder-a
+ nd-the-wow-coastal-winter-wildlife
+END:VEVENT
+END:VCALENDAR

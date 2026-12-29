@@ -1,0 +1,318 @@
+{
+ "at": 1798565126972,
+ "items": [
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-01",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104959-new-year-s-day-birdwatching"
+    }
+   ],
+   "n": "New Year's Day Birdwatching",
+   "p": "Joppa Flats, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104959-new-year-s-day-birdwatching"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-02",
+     "t": "11 AM–1:30 PM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104960-the-wonder-and-the-wow-coastal-winter-wildlife"
+    }
+   ],
+   "n": "Coastal Winter Wildlife",
+   "p": "Salisbury Beach State Reservation, Salisbury. Waitlist only",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104960-the-wonder-and-the-wow-coastal-winter-wildlife"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-06",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104962-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-01-13",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104964-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-01-27",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104966-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-02-03",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104967-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-02-10",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104968-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-02-24",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104970-wednesday-morning-birding"
+    }
+   ],
+   "n": "Wednesday Morning Birding",
+   "p": "Newburyport and vicinity. Meets at Joppa Flats",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104962-wednesday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-08",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104977-friday-morning-birding"
+    }
+   ],
+   "n": "Friday Morning Birding",
+   "p": "Parker River National Wildlife Refuge, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104977-friday-morning-birding"
+  },
+  {
+   "c": "muse",
+   "dates": [
+    {
+     "d": "2027-01-09",
+     "t": "10 AM–3 PM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104989-winter-bird-look-a-likes-workshop"
+    }
+   ],
+   "n": "Winter Bird Look-a-likes Workshop",
+   "p": "Joppa Flats, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104989-winter-bird-look-a-likes-workshop"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-15",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104978-friday-morning-birding"
+    },
+    {
+     "d": "2027-02-05",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104981-friday-morning-birding"
+    },
+    {
+     "d": "2027-02-12",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104982-friday-morning-birding"
+    }
+   ],
+   "n": "Friday Morning Birding",
+   "p": "Newburyport and vicinity. Meets at Joppa Flats",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104978-friday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-16",
+     "t": "7:30 AM–noon",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105168-winter-birds-of-the-beverly-salem-area"
+    }
+   ],
+   "n": "Winter Birds of the Beverly & Salem Area",
+   "p": "Meets at Joppa Flats, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105168-winter-birds-of-the-beverly-salem-area"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-20",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104965-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-02-17",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104976-wednesday-morning-birding"
+    }
+   ],
+   "n": "Wednesday Morning Birding",
+   "p": "Cape Ann. Meeting place sent by email",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104965-wednesday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-22",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104979-friday-morning-birding"
+    }
+   ],
+   "n": "Friday Morning Birding",
+   "p": "Halibut Point State Park, Rockport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104979-friday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-23",
+     "t": "9–11 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105169-experience-the-joy-of-birdwatching"
+    }
+   ],
+   "n": "Experience the Joy of Birdwatching",
+   "p": "Odiorne State Park, Rye, NH",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105169-experience-the-joy-of-birdwatching"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-29",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104980-friday-morning-birding"
+    }
+   ],
+   "n": "Friday Morning Birding",
+   "p": "Salisbury Beach State Reservation, Salisbury",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104980-friday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-30",
+     "t": "5 AM–5 PM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105185-superbowl-of-birding"
+    }
+   ],
+   "n": "Superbowl of Birding",
+   "p": "Team contest, ends at Joppa Flats, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105185-superbowl-of-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-01-30",
+     "t": "9 AM–noon",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104958-superbowl-of-birding-big-sit"
+    }
+   ],
+   "n": "Superbowl of Birding Big Sit",
+   "p": "Joppa Flats, Newburyport. Free",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104958-superbowl-of-birding-big-sit"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-06",
+     "t": "9:30 AM–noon",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105188-the-wonder-and-the-wow-bald-eagles-on-the-merrimack"
+    }
+   ],
+   "n": "Bald Eagles on the Merrimack",
+   "p": "Meets at Joppa Flats, Newburyport. Waitlist only",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105188-the-wonder-and-the-wow-bald-eagles-on-the-merrimack"
+  },
+  {
+   "c": "show",
+   "dates": [
+    {
+     "d": "2027-02-13",
+     "t": "9 AM–3 PM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105282-merrimack-river-eagle-festival"
+    }
+   ],
+   "n": "Merrimack River Eagle Festival",
+   "p": "Joppa Flats and refuge headquarters, Newburyport. Free",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105282-merrimack-river-eagle-festival"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-13",
+     "t": "10 AM–3 PM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105199-eagle-fest-guided-bald-eagle-tours"
+    }
+   ],
+   "n": "Eagle Fest: Guided Bald Eagle Tours",
+   "p": "Parker River National Wildlife Refuge, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105199-eagle-fest-guided-bald-eagle-tours"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-19",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104983-friday-morning-birding"
+    }
+   ],
+   "n": "Friday Morning Birding",
+   "p": "Cape Ann. Meeting place sent by email",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104983-friday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-20",
+     "t": "8 AM–5 PM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105251-in-search-of-rare-birds"
+    }
+   ],
+   "n": "In Search of Rare Birds",
+   "p": "Meets at Joppa Flats, Newburyport",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105251-in-search-of-rare-birds"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-26",
+     "t": "8:30–11:30 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104984-friday-morning-birding"
+    }
+   ],
+   "n": "Friday Morning Birding",
+   "p": "Belle Isle Marsh Reservation, East Boston",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/104984-friday-morning-birding"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-27",
+     "t": "9–11 AM",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105170-experience-the-joy-of-birdwatching"
+    }
+   ],
+   "n": "Experience the Joy of Birdwatching",
+   "p": "Eastern Point Wildlife Sanctuary, Gloucester",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105170-experience-the-joy-of-birdwatching"
+  },
+  {
+   "c": "out",
+   "dates": [
+    {
+     "d": "2027-02-27",
+     "t": "10 AM–noon",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/105255-family-eagle-watch-on-the-merrimack"
+    }
+   ],
+   "n": "Family Eagle Watch on the Merrimack",
+   "p": "Joppa Flats, Newburyport. Ages 5 to 12 with an adult",
+   "u": "https://www.massaudubon.org/programs/joppa-flats/105255-family-eagle-watch-on-the-merrimack"
+  }
+ ]
+}

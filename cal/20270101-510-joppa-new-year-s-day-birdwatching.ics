@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270101-510-joppa-new-year-s-day-birdwatching@outandaboutpi.github.
+ io
+DTSTAMP:20261229T172526Z
+DTSTART:20270101T133000Z
+DTEND:20270101T163000Z
+SUMMARY:New Year's Day Birdwatching
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 8:30–11:30 AM\nCheck with the place before yo
+ u go.\nhttps://www.massaudubon.org/programs/joppa-flats/104959-new-year
+ -s-day-birdwatching
+URL:https://www.massaudubon.org/programs/joppa-flats/104959-new-year-s-d
+ ay-birdwatching
+END:VEVENT
+END:VCALENDAR

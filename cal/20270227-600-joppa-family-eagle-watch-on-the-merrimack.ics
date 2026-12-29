@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270227-600-joppa-family-eagle-watch-on-the-merrimack@outandaboutpi
+ .github.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:Family Eagle Watch on the Merrimack
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 10 AM–noon\nCheck with the place before you g
+ o.\nhttps://www.massaudubon.org/programs/joppa-flats/105255-family-eagl
+ e-watch-on-the-merrimack
+URL:https://www.massaudubon.org/programs/joppa-flats/105255-family-eagle
+ -watch-on-the-merrimack
+END:VEVENT
+END:VCALENDAR

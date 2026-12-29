@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270213-540-joppa-merrimack-river-eagle-festival@outandaboutpi.gith
+ ub.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270213T140000Z
+DTEND:20270213T200000Z
+SUMMARY:Merrimack River Eagle Festival
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 9 AM–3 PM\nCheck with the place before you go
+ .\nhttps://www.massaudubon.org/programs/joppa-flats/105282-merrimack-ri
+ ver-eagle-festival
+URL:https://www.massaudubon.org/programs/joppa-flats/105282-merrimack-ri
+ ver-eagle-festival
+END:VEVENT
+END:VCALENDAR

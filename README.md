@@ -5,6 +5,7 @@ Things to do near Plum Island, plus island weather, tides, alerts, power and ref
 - `index.html`: the page, its tabs and the event listings, which come from `lists.json` (updated every morning).
 - `weather.js`, `weather.css`, `feeds.js`: the Weather tab, the strip and alerts on Today, and refuge parking on Places. Forecast and alerts are read live from the National Weather Service.
 - Water temperature and power come from `beachplum/data.json`, saved every hour by the `beachplum` repository, so that repository must stay in place.
+- `joppa.json`: programs at Mass Audubon's Joppa Flats, in the same shape as the parts of `lists.json`.
 - `refuge.json`: closure notices from the Parker River refuge, checked a few times a day.
 - `tides.json`: NOAA station 8440452, worked out ahead through 2036.
 - `cal/`: one calendar file per showing, written by `node make-calendar.js` after `lists.json` changes.

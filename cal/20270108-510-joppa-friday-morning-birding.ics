@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270108-510-joppa-friday-morning-birding@outandaboutpi.github.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270108T133000Z
+DTEND:20270108T163000Z
+SUMMARY:Friday Morning Birding
+LOCATION:Parker River National Wildlife Refuge\, Newburyport\, MA
+DESCRIPTION:Listed time: 8:30–11:30 AM\nCheck with the place before yo
+ u go.\nhttps://www.massaudubon.org/programs/joppa-flats/104977-friday-m
+ orning-birding
+URL:https://www.massaudubon.org/programs/joppa-flats/104977-friday-morni
+ ng-birding
+END:VEVENT
+END:VCALENDAR

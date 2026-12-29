@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270109-600-joppa-winter-bird-look-a-likes-workshop@outandaboutpi.g
+ ithub.io
+DTSTAMP:20261229T172526Z
+DTSTART:20270109T150000Z
+DTEND:20270109T200000Z
+SUMMARY:Winter Bird Look-a-likes Workshop
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 10 AM–3 PM\nCheck with the place before you g
+ o.\nhttps://www.massaudubon.org/programs/joppa-flats/104989-winter-bird
+ -look-a-likes-workshop
+URL:https://www.massaudubon.org/programs/joppa-flats/104989-winter-bird-
+ look-a-likes-workshop
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270130-540-joppa-superbowl-of-birding-big-sit@outandaboutpi.github
+ .io
+DTSTAMP:20261229T172526Z
+DTSTART:20270130T140000Z
+DTEND:20270130T170000Z
+SUMMARY:Superbowl of Birding Big Sit
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 9 AM–noon\nCheck with the place before you go
+ .\nhttps://www.massaudubon.org/programs/joppa-flats/104958-superbowl-of
+ -birding-big-sit
+URL:https://www.massaudubon.org/programs/joppa-flats/104958-superbowl-of
+ -birding-big-sit
+END:VEVENT
+END:VCALENDAR
