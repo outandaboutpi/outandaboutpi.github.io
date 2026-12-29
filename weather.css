@@ -74,7 +74,7 @@ body.wet #wx .bar,body.icy #wx .bar{margin-bottom:21px}
 #wx .say{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:baseline;gap:10px}
 #wx #deg{--fs:clamp(28px,6vw,44px)}
 #wx #feel{text-align:right}
-#wx .bar{position:relative;height:14px;margin:10px 15px 8px;border-radius:9px;border:2px solid #fff;background:linear-gradient(90deg,#5c9fb0 25%,#9cc4b4 25% 50%,#f1d493 50% 75%,#d8662e 75%)}
+#wx .bar{position:relative;height:14px;margin:10px 15px 8px;border-radius:9px;border:2px solid #fff;background:linear-gradient(90deg,#5c9fb0 20%,#9cc4b4 20% 40%,#f1d493 40% 60%,#e08a3c 60% 80%,#c23f1c 80%)}
 #wx .bar i{position:absolute;z-index:3;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--navy);transform:translate(-50%,-50%)}
 #wx .ticks{display:flex;justify-content:space-between;padding:0 4px;font-weight:600;font-size:14px;line-height:1}
 #wx .ticks span{width:22px;text-align:center}

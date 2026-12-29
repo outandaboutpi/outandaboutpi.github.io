@@ -209,9 +209,9 @@ function temp(){
  const fresh=!!wx&&ok(wx.temp)&&dayOf(wx.at)===today,v=fresh?wx.temp:d&&ok(d.hi)?d.hi:null,el=$('temp');
  el.hidden=v===null;icy=v!==null&&v<36;
  if(v!==null){
-  const c=Math.max(0,Math.min(80,v));$('deg').textContent=Math.round(v)+'°F';
+  const c=Math.max(0,Math.min(100,v));$('deg').textContent=Math.round(v)+'°F';
   $('feel').textContent=fresh?[String(wx.text||''),'at '+clock(wx.at)].filter(Boolean).join(' · '):'Forecast high today';
-  $('pin').style.left=c/80*100+'%';
+  $('pin').style.left=c+'%';
   el.style.background=mix(c,[[0,'#1f4a63'],[40,'#1f5a5e'],[80,'#a8431f']]).replace('rgb(','rgba(').replace(')',',.84)');
  }
  fit();
