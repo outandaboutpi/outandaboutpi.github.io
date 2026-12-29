@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>App Visits</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A private counter for Out &amp; About. It shows nothing without the owner's key.">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="App Visits"><meta name="theme-color" content="#17293b">
+<style>
+@font-face{font-family:Poster;src:url(../bebas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;src:url(../sans.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#17120f;-webkit-text-size-adjust:100%}
+body{margin:0;color:#0a1c47;font:17px/1.35 "Source Sans 3",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;z-index:-1;inset:0;height:100lvh;background:linear-gradient(#0a1c47a6,#0a1c4700 45%),url(../sunrise.jpg) 18% 50%/cover #17120f}
+main{max-width:520px;margin:auto;padding:22px 14px 40px;display:grid;gap:12px}
+h1,h2,p,ol{margin:0}h1,h2,.n{font-family:Poster,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.03em;line-height:1}
+header{color:#fff;text-shadow:0 1px 5px #0a1c47}h1{font-size:40px}
+h2{font-size:24px;color:#a83814}
+.card{background:#fffaf0;border-radius:6px;padding:14px}
+.today{background:#17293b;color:#fffaf0;text-align:center;padding:18px 14px}.today .n{font-size:clamp(110px,36vw,170px);color:#f4b244;line-height:.95}.today h2{color:#fffaf0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trio .card{text-align:center;padding:12px 4px}.trio .n{font-size:clamp(34px,11vw,50px)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:12px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:14px;font-weight:600}
+.bars i{display:block;width:100%;background:#2f7a78;border-radius:3px 3px 0 0;min-height:2px}.bars div:last-child i{background:#e39a35}
+.days{display:flex;gap:4px;border-top:2px solid #0a1c4740;padding-top:4px;font-size:13px;text-align:center}.days span{flex:1}
+.tab{display:grid;grid-template-columns:92px minmax(0,1fr) 40px;gap:10px;align-items:center;margin-top:10px;font-weight:600}.tab b{text-align:right}.tab div{height:16px;background:#0a1c4714;border-radius:3px}.tab i{display:block;height:100%;background:#c4502a;border-radius:3px}
+.sm{font-size:15px;margin-top:10px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 18px;border:2px solid #17293b;border-radius:23px;background:#17293b;color:#f7e6bd;font:600 17px/1.1 "Source Sans 3",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.quiet{background:#17293bd9}
+label{display:block;font-weight:700;margin:14px 0 4px}input{width:100%;min-height:48px;font:16px ui-monospace,monospace;border:2px solid #17293b;border-radius:6px;padding:8px 10px;background:#fff;color:inherit}
+ol{padding-left:22px;margin-top:8px}li{margin:6px 0}form button{width:100%;margin-top:12px}a{color:#0a4f86;font-weight:600}
+#msg{background:#a83814;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #f4b244;outline-offset:2px}
+</style></head><body><main>
+<header><h1>App Visits</h1><p id="when">Out &amp; About at Plum Island</p></header>
+<p class="card" id="msg" role="status" hidden></p>
+
+<section class="card" id="setup" hidden>
+<h2>Connect your counter</h2>
+<p id="first" class="sm" hidden><b>First put this page on your Home Screen:</b> tap Share, then Add to Home Screen. Then open it from the new icon and paste the key there, because the icon keeps its own copy.</p>
+<ol><li>Open <a href="https://outandaboutpi.goatcounter.com/user/api" target="_blank" rel="noopener">your GoatCounter key page</a> and sign in.</li><li>Under “Add new API Token,” name it <b>Phone</b> and check only <b>Read statistics</b>.</li><li>Tap <b>Add new</b>, copy the token, and paste it here.</li></ol>
+<form id="f"><label for="key">Your key</label><input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Show my visits</button></form>
+<p class="sm">The key stays on this phone. It can only read the counts, not change anything.</p></section>
+
+<div id="show" hidden style="display:grid;gap:12px">
+<section class="card today"><h2>Visits today</h2><p class="n" id="today">–</p><p id="yest"></p></section>
+<div class="trio"><section class="card"><p class="n" id="w">–</p><p>Last 7 days</p></section><section class="card"><p class="n" id="m">–</p><p>Last 30 days</p></section><section class="card"><p class="n" id="all">–</p><p>All time</p></section></div>
+<section class="card"><h2>Last 14 days</h2><div class="bars" id="bars" role="img"></div><div class="days" id="days" aria-hidden="true"></div></section>
+<section class="card"><h2>What people look at</h2><div id="tabs"></div><p class="sm">Visits in the last 30 days that opened each tab. Everyone starts on Today.</p></section>
+<div class="row"><button id="again">Check again</button><a class="btn quiet" style="color:#f7e6bd" href="https://outandaboutpi.goatcounter.com/" target="_blank" rel="noopener">Full details</a><button class="quiet" id="forget">Remove key</button></div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='appvisits.key',LAST='appvisits.last',D=864e5,API='https://outandaboutpi.goatcounter.com/api/v0/stats/hits';
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let key=store.get(KEY),got=0,busy=false;
+const ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}),today=()=>ymd.format(Date.now());
+const back=(d,n)=>new Date(Date.parse(d+'T12:00Z')-n*D).toISOString().slice(0,10),num=n=>n.toLocaleString('en-US');
+const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
+const mk=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+function screen(){$('setup').hidden=!!key;$('show').hidden=!key;$('show').style.display=key?'grid':'none';
+ $('first').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
+// "/" is the app being opened; the other paths are its tabs
+function draw(hits,at){
+ const by=p=>{const h=hits.find(x=>x.path===p),o={};for(const s of h&&h.stats||[])o[s.day]=s.daily||0;return o},opens=by('/'),t=today();
+ const sum=(o,n)=>{let s=0;for(let i=0;i<n;i++)s+=o[back(t,i)]||0;return s};
+ $('today').textContent=num(opens[t]||0);$('yest').textContent=`${num(opens[back(t,1)]||0)} yesterday`;
+ $('w').textContent=num(sum(opens,7));$('m').textContent=num(sum(opens,30));$('all').textContent=num(Object.values(opens).reduce((a,b)=>a+b,0));
+ const ds=[...Array(14).keys()].map(i=>back(t,13-i)),v=ds.map(d=>opens[d]||0),top=Math.max(1,...v);
+ $('bars').replaceChildren(...v.map(n=>{const e=mk('div'),b=mk('i');b.style.height=n/top*82+'%';e.append(mk('span',n||''),b);return e}));$('bars').setAttribute('aria-label',ds.map((d,i)=>d+': '+v[i]).join(', '));
+ $('days').replaceChildren(...ds.map(d=>mk('span',new Date(d+'T12:00Z').toLocaleDateString('en-US',{weekday:'narrow',timeZone:'UTC'}))));
+ const tabs=[['Coming Up','coming-up'],['Places','places'],['Weather','weather']].map(([n,p])=>[n,sum(by(p),30)]),most=Math.max(1,sum(opens,30),...tabs.map(x=>x[1]));
+ $('tabs').replaceChildren(...tabs.map(([n,c])=>{const e=mk('div'),b=mk('div'),i=mk('i');e.className='tab';i.style.width=c/most*100+'%';b.append(i);e.append(mk('span',n),b,mk('b',num(c)));return e}));
+ $('when').textContent='Updated '+new Date(at).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'});
+}
+async function load(){
+ if(!key||busy)return;busy=true;got=Date.now();$('again').textContent='Checking…';
+ try{
+  const q=new URLSearchParams({daily:'true',limit:'50',start:'2026-12-29T05:00:00Z',end:new Date(Math.ceil(Date.now()/36e5)*36e5).toISOString().slice(0,19)+'Z'});
+  const r=await fetch(API+'?'+q,{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout?.(20000)});
+  if(r.status===401){store.del(KEY);key=null;screen();say('GoatCounter didn’t accept that key. Copy the whole key and paste it again.');return}
+  if(r.status===403){store.del(KEY);key=null;screen();say('That key can’t read the counts. Make a new one with “Read statistics” checked.');return}
+  if(!r.ok)throw new Error(r.status);
+  const hits=(await r.json()).hits||[];store.set(LAST,JSON.stringify({at:Date.now(),hits:hits.map(h=>({path:h.path,stats:(h.stats||[]).map(s=>({day:s.day,daily:s.daily}))}))}));draw(JSON.parse(store.get(LAST)||'null')?.hits||hits,Date.now());say('');
+ }catch{say('Can’t reach GoatCounter right now. These are the last numbers it gave.')}
+ finally{busy=false;$('again').textContent='Check again'}
+}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('key').value.trim();if(!v)return;key=v;store.set(KEY,v);$('key').value='';say('');screen();load()};
+$('again').onclick=load;
+$('forget').onclick=()=>{store.del(KEY);store.del(LAST);key=null;screen();say('The key was removed from this phone.')};
+screen();
+if(key){try{const l=JSON.parse(store.get(LAST));if(l)draw(l.hits,l.at)}catch{}load()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-got>15e3)load()});
+setInterval(()=>{if(!document.hidden&&Date.now()-got>55e3)load()},3e4);
+}
+</script></body></html>
