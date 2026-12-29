@@ -3,7 +3,7 @@
  "short_name": "Out & About",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#f4e6c4",
+ "background_color": "#17293b",
  "theme_color": "#17293b",
  "icons": [
   {

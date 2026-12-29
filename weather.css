@@ -6,9 +6,10 @@
 #wx h2{display:block;color:inherit;font:400 clamp(19px,4.4vw,30px)/1.15 var(--poster);letter-spacing:.03em}
 #wx .card{position:relative;background:#f9efd8d9;padding:clamp(10px,2vw,18px) var(--px)}
 #wx .n{font-family:var(--poster);font-weight:400;font-size:var(--fs);letter-spacing:.03em;line-height:1;white-space:nowrap}
-/* the sunrise behind the weather cards, only while the tab is open */
-body.wxon{background:none}
-body.wxon::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(#0a1c4780,#0a1c4700 30%),url(sunrise.jpg) 18% 50%/cover #17120f}
+/* the sunrise behind every page */
+html{background:#17120f}
+body{background:none}
+body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(#0a1c4780,#0a1c4700 30%),url(sunrise.jpg) 18% 50%/cover #17120f}
 body:not(.wxon) :is(#rain,#snow){display:none}
 /* the three weather pages */
 #sub{display:flex;gap:4px;background:#17293bd9;border-radius:24px;padding:4px}
@@ -148,3 +149,9 @@ body.large .alr .top{grid-template-columns:minmax(0,1fr)}body.large .alr .top sv
 .tabs .on::after{content:"";display:inline-block;width:9px;height:9px;margin-left:6px;border-radius:50%;background:#ff6a3d;vertical-align:.12em}
 #glance.off{display:none}
 #ax:not([hidden]){display:flex;flex-direction:column}#ax.pw .alr:first-child{order:1;border-top:3px solid #17293b}#ax.pw .alr+.alr{border-top:0}
+
+/* words and buttons that sit straight on the photo */
+.sec{color:#fff;text-shadow:0 1px 3px #0a1c47,0 2px 12px #0a1c47}
+.ft{color:#fff;opacity:1;text-shadow:0 1px 3px #000,0 0 8px #000}
+#p1>.chips button,.wn button{background:#17293be6;border-color:#17293b;color:#f7e6bd}
+#p1>.chips button[aria-pressed=true]{background:#f4b244;border-color:#f4b244;color:#17293b}
