@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270401-day-events-sunset-club-reopens-for-the-season@outandaboutpi
+ .github.io
+DTSTAMP:20261228T141640Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Sunset Club reopens for the season
+LOCATION:Sunset Club\, 4 Old Point Rd\, Newbury\, MA
+DESCRIPTION:No start time listed\nCheck with the place before you go.\nh
+ ttps://sunsetclubpi.com/
+URL:https://sunsetclubpi.com/
+END:VEVENT
+END:VCALENDAR

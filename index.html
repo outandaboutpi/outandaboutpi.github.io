@@ -82,13 +82,13 @@ const SRC=[
  {k:'portsmouth',n:'Portsmouth',c:'show',p:x=>x+', Portsmouth',l:[['The Music Hall','https://www.themusichall.org/calendar'],['Jimmy’s','https://jimmysoncongress.com/tickets/'],['Strawbery Banke','https://www.strawberybanke.org/calendar']]},
  {k:'refuge',n:'Parker River Refuge',c:'out',p:x=>x,l:[['Refuge calendar','https://www.fws.gov/events?event_end_date_and_time='+encodeURIComponent(JSON.stringify({from:new Date().toISOString(),to:null}))+'&facility_title='+encodeURIComponent('["Parker River National Wildlife Refuge"]')],['Friends of the Refuge','https://www.parkerriver.org/news-events']]},
  {k:'cinema',n:'The Screening Room',c:'film',p:x=>x||'The Screening Room, Newburyport',l:[['The Screening Room','https://www.newburyportmovies.com/']]}];
-const OK=/^https:\/\/(www\.)?(thetrustees\.org|firehouse\.org|blueoceanhall\.com|ciderhill\.com|newburyport\.com|thenewburyportfarmersmarket\.org|newburyhistory\.org|themusichall\.org|strawberybanke\.org|riptidepi\.com|jimmysoncongress\.com|fws\.gov|newburyportmovies\.com|parkerriver\.org|events\.humanitix\.com|mill77brewing\.com|nbptbrewing\.com)\//;
+const OK=/^https:\/\/(www\.)?(thetrustees\.org|firehouse\.org|blueoceanhall\.com|ciderhill\.com|newburyport\.com|thenewburyportfarmersmarket\.org|newburyhistory\.org|themusichall\.org|strawberybanke\.org|riptidepi\.com|jimmysoncongress\.com|fws\.gov|newburyportmovies\.com|parkerriver\.org|events\.humanitix\.com|mill77brewing\.com|nbptbrewing\.com|sunsetclubpi\.com|plumfest\.org)\//;
 const CATS=[['all','All'],['music','Music'],['show','Shows & Talks'],['film','Films'],['out','Outdoors'],['muse','Museums & Farms'],['saved','★ Saved']];
 // one entry per event, with only the dates still ahead
 function items(s){const d=L[s.k];return(d&&Array.isArray(d.items)?d.items:[]).filter(q=>q&&q.n).map(q=>({n:String(q.n).slice(0,80),p:s.p(String(q.p||'')).slice(0,80),u:OK.test(q.u)?q.u:s.k==='riptide'?'https://www.riptidepi.com/':'',c:CATS.some(z=>z[0]===q.c)?q.c:s.c,k:s.k+'|'+String(q.n).slice(0,80),
  ds:(Array.isArray(q.dates)?q.dates:[q]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.d>=t0).sort((a,b)=>a.d<b.d?-1:1)})).filter(q=>q.ds.length)}
 const all=()=>SRC.flatMap(items),by=(a,b)=>a.d<b.d?-1:a.d>b.d?1:start(a.t)-start(b.t);
-const day=d=>d===t0?'Today, '+fmt(d,{month:'short',day:'numeric'}):d===add(t0,1)?'Tomorrow, '+fmt(d,{month:'short',day:'numeric'}):fmt(d,{weekday:'long',month:'short',day:'numeric'});
+const day=d=>d===t0?'Today, '+fmt(d,{month:'short',day:'numeric'}):d===add(t0,1)?'Tomorrow, '+fmt(d,{month:'short',day:'numeric'}):fmt(d,{weekday:'long',month:'short',day:'numeric',...(d>add(t0,200)?{year:'numeric'}:{})});
 const KI={film:['#5d3a56','<rect x="6.500" y="8.500" width="15" height="11" rx="1.500" fill="#fffaf0"/><path d="M12 11l5 3-5 3z" fill="#5d3a56"/>','Film'],
  music:['#c4502a','<path d="M11 17V8l8-2v9" fill="none" stroke="#fffaf0" stroke-width="2"/><ellipse cx="9" cy="17.500" rx="2.800" ry="2.200" fill="#fffaf0"/><ellipse cx="17" cy="15.500" rx="2.800" ry="2.200" fill="#fffaf0"/>','Music'],
  show:['#17293b','<path d="M14 5.500l2.400 5.100 5.600.6-4.200 3.800 1.200 5.500-5-2.800-5 2.800 1.200-5.500L6 11.200l5.600-.6z" fill="#f4b244"/>','Show or talk'],
@@ -160,12 +160,14 @@ function weekend(){
 }
 function coming(){
  $('p1').firstElementChild.replaceChildren(...CATS.map(([k,n])=>{const b=mk('button','',n);b.type='button';b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;coming()};return b}));
- const lim=add(t0,cat==='saved'?120:45),rows=all().filter(q=>cat==='saved'||near(q)).filter(q=>cat==='all'||cat==='saved'||q.c===cat).flatMap(q=>q.ds.filter(x=>x.d<=lim&&(cat!=='saved'||stars[q.k+'|'+x.d])).map(x=>({d:x.d,t:x.t,e:row(q,x.d,x.t)}))).sort(by);
+ const lim=add(t0,cat==='saved'?400:45),rows=all().filter(q=>cat==='saved'||near(q)).filter(q=>cat==='all'||cat==='saved'||q.c===cat).flatMap(q=>q.ds.filter(x=>x.d<=lim&&(cat!=='saved'||stars[q.k+'|'+x.d])).map(x=>({d:x.d,t:x.t,e:row(q,x.d,x.t)}))).sort(by);
  $('up').replaceChildren(...(rows.length?grouped(rows,'h2'):[mk('div','card msg',cat==='saved'?'Tap the star beside anything you like, and it will be here.':'Nothing listed right now'+(tw.length?' in the towns you picked.':'.'))]));
 }
 // The Riptide and Cider Hill first, then everything else by kind of place
 const G=[
  {k:'riptide',n:'The Riptide',f:q=>q.s==='riptide',l:SRC[0].l},
+ {k:'sunset',n:'Sunset Club',f:q=>/^sunset club/i.test(q.p),l:[['Sunset Club website','https://sunsetclubpi.com/']],m:'Outdoor spot on Plum Island, open in season. Check its website for hours.'},
+ {k:'plumfest',n:'PlumFest',f:q=>/^plumfest/i.test(q.n),l:[['PlumFest website','https://plumfest.org/']],m:'Free live music on porches all over the island, one day each September. Bands and map are on the PlumFest website.'},
  {k:'cider',n:'Cider Hill Farm',f:q=>/cider hill/i.test(q.p),l:[['Cider Hill Farm events','https://www.ciderhill.com/farm-events']]},
  {k:'brew',n:'Newburyport Brewing',f:q=>/newburyport brewing/i.test(q.p),l:[['Newburyport Brewing calendar','https://www.nbptbrewing.com/events']],m:'Shows are free and for all ages unless the brewery says otherwise. More dates appear here as they are posted.'},
  {k:'refuge',n:'Parker River Refuge',f:q=>q.s==='refuge',l:SRC[4].l,d:'refuge'},
