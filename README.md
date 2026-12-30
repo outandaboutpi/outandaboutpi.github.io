@@ -8,6 +8,7 @@ Things to do near Plum Island, plus island weather, tides, alerts, power and ref
 - `joppa.json`: programs at Mass Audubon's Joppa Flats, in the same shape as the parts of `lists.json`.
 - `refuge.json`: closure notices from the Parker River refuge, checked a few times a day.
 - `tides.json`: NOAA station 8440452, worked out ahead through 2036.
+- The sponsor banner at the foot of every page is the link with id `sp` in `index.html`; taps on it are counted in GoatCounter as `sponsor-huntress-sports`.
 - `visits/`: a private counter page. It holds no numbers and no key; the owner pastes a read-only GoatCounter key, which stays on that phone.
 - `cal/`: one calendar file per showing, written by `node make-calendar.js` after `lists.json` changes.
 
