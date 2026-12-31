@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270207-840-events-schoolhouse-rock-live@outandaboutpi.github.io
+DTSTAMP:20261231T110522Z
+DTSTART:20270207T190000Z
+DTEND:20270207T210000Z
+SUMMARY:Schoolhouse Rock Live!
+LOCATION:Firehouse\, Newburyport\, MA
+DESCRIPTION:Listed time: 11 AM & 2 PM\nEnd time is a guess\nCheck with t
+ he place before you go.\nhttps://firehouse.org/event/schoolhouse-rock-l
+ ive/2027-02-07/1/
+URL:https://firehouse.org/event/schoolhouse-rock-live/2027-02-07/1/
+END:VEVENT
+END:VCALENDAR

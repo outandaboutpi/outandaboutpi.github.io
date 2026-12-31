@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270130-780-trustees-hidden-histories-uncovering-the-story@outandab
+ outpi.github.io
+DTSTAMP:20261231T110522Z
+DTSTART:20270130T180000Z
+DTEND:20270130T193000Z
+SUMMARY:Hidden Histories: Uncovering the Story
+LOCATION:Castle Hill\, Ipswich\, MA
+DESCRIPTION:Listed time: 1–2:30 PM\nCheck with the place before you go
+ .\nhttps://thetrustees.org/event/450782/
+URL:https://thetrustees.org/event/450782/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270130-600-trustees-winter-wildlife-walk@outandaboutpi.github.io
+DTSTAMP:20261231T110522Z
+DTSTART:20270130T150000Z
+DTEND:20270130T173000Z
+SUMMARY:Winter Wildlife Walk
+LOCATION:Crane Beach\, Ipswich\, MA
+DESCRIPTION:Listed time: 10 AM–12:30 PM\nCheck with the place before y
+ ou go.\nhttps://thetrustees.org/event/450898/
+URL:https://thetrustees.org/event/450898/
+END:VEVENT
+END:VCALENDAR

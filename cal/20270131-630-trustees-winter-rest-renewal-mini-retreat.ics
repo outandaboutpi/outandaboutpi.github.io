@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270131-630-trustees-winter-rest-renewal-mini-retreat@outandaboutpi
+ .github.io
+DTSTAMP:20261231T110522Z
+DTSTART:20270131T153000Z
+DTEND:20270131T173000Z
+SUMMARY:Winter Rest & Renewal Mini Retreat
+LOCATION:Long Hill\, Beverly\, MA
+DESCRIPTION:Listed time: 10:30 AM\nEnd time is a guess\nCheck with the p
+ lace before you go.\nhttps://thetrustees.org/event/450778/
+URL:https://thetrustees.org/event/450778/
+END:VEVENT
+END:VCALENDAR

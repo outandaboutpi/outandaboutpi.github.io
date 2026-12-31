@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270213-1200-events-blizzard-of-ozz-ozzy-osbourne-tribute@outandabo
+ utpi.github.io
+DTSTAMP:20261231T110522Z
+DTSTART:20270214T010000Z
+DTEND:20270214T030000Z
+SUMMARY:Blizzard of Ozz (Ozzy Osbourne tribute)
+LOCATION:Blue Ocean Music Hall\, Salisbury\, MA
+DESCRIPTION:Listed time: 8 PM\nEnd time is a guess\nCheck with the place
+  before you go.\nhttps://www.blueoceanhall.com/event/blizzard-of-ozz-wi
+ th-special-guest-the-lords-of-salem/
+URL:https://www.blueoceanhall.com/event/blizzard-of-ozz-with-special-gue
+ st-the-lords-of-salem/
+END:VEVENT
+END:VCALENDAR

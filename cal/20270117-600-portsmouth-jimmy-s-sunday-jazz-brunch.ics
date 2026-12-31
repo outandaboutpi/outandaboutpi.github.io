@@ -5,15 +5,15 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:20270117-600-portsmouth-jimmy-s-sunday-jazz-brunch@outandaboutpi.git
  hub.io
-DTSTAMP:20261228T160144Z
+DTSTAMP:20261231T110522Z
 DTSTART:20270117T150000Z
 DTEND:20270117T190000Z
 SUMMARY:Jimmy's Sunday Jazz Brunch
 LOCATION:Jimmy's Jazz & Blues Club\, Portsmouth\, NH
 DESCRIPTION:Listed time: 10 AM–2 PM\nCheck with the place before you g
- o.\nhttps://jimmysoncongress.com/event/jimmys-jazz-brunch-lenny-bradfor
- d-trio/
-URL:https://jimmysoncongress.com/event/jimmys-jazz-brunch-lenny-bradford
+ o.\nhttps://jimmysoncongress.com/event/jimmys-jazz-brunch-mark-shilansk
+ y-trio/
+URL:https://jimmysoncongress.com/event/jimmys-jazz-brunch-mark-shilansky
  -trio/
 END:VEVENT
 END:VCALENDAR

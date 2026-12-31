@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270122-900-refuge-native-seed-sowing-workshop@outandaboutpi.github
+ .io
+DTSTAMP:20261231T110522Z
+DTSTART:20270122T200000Z
+DTEND:20270122T213000Z
+SUMMARY:Native Seed Sowing Workshop
+LOCATION:Parker River Refuge Visitor Center\, Newburyport\, MA
+DESCRIPTION:Listed time: 3–4:30 PM\nCheck with the place before you go
+ .\nhttps://www.fws.gov/event/native-seed-sowing-workshop
+URL:https://www.fws.gov/event/native-seed-sowing-workshop
+END:VEVENT
+END:VCALENDAR
