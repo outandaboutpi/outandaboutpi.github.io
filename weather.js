@@ -223,6 +223,7 @@ function add(p){
  const old=wx||{},n={...old,...p},d0=iso(dayOf(Date.now()));
  if(p.days&&old.days)n.days=[...old.days.filter(q=>q&&q.d>=d0&&p.days.length&&q.d<p.days[0].d),...p.days];
  if(p.power&&old.power&&old.power.at>p.power.at)n.power=old.power;
+ if(p.surf&&old.surf)n.surf=Feeds.surfJoin(p.surf,old.surf);
  wx=n;try{localStorage.setItem(KEEP,JSON.stringify(wx))}catch{}clearTimeout(soon);soon=setTimeout(temp,60); // feeds that arrive together are drawn once
 }
 async function load(){
@@ -232,7 +233,9 @@ async function load(){
   if(ok(f.at)&&!(wx&&wx.at>f.at)){p.temp=f.temp;p.text=f.text;p.at=f.at}if(f.alerts&&!(wx&&wx.alerts&&wx.alerts.at>f.alerts.at))p.alerts=f.alerts;add(p)}catch{}
  // closure notices from the Parker River refuge; a notice not confirmed for three days is dropped
  try{const f=await Feeds.json('refuge.json');add({refuge:ok(f.at)&&Date.now()-f.at<3*D?f:null})}catch{}
- for(const k of['now','days','alerts'])Feeds[k]().then(add).catch(()=>{if(k==='days'&&saved)add({days:saved})});
+ // the surf forecast as last saved by the posting task, in case the live one can't be reached
+ try{const f=await Feeds.json('surf.json');if(ok(f.at)&&Array.isArray(f.days)&&f.days.length)add({surf:f})}catch{}
+ for(const k of['now','days','alerts','surf'])Feeds[k]().then(add).catch(()=>{if(k==='days'&&saved)add({days:saved})});
 }
 // Icicles on the page and the temperature bar whenever the temperature shown is below 36
 let icy=false,wet=0,snowy=0,drawn=''; // wet and snowy: 1 when rain or snow is in today's forecast, 2 when it is heavy
@@ -300,7 +303,7 @@ const wide=e=>{const g=document.createRange();g.selectNodeContents(e);const b=g.
 function fit(){
  const ns=[...document.querySelectorAll('#wx p.n')],b=document.body;if($('wx').hidden)return ice();for(const e of ns)e.style.fontSize='';
  for(const e of ns)for(let z=.95;z>.4&&wide(e);z-=.05)e.style.fontSize=`calc(var(--fs)*${z})`;
- tides();ice();
+ tides();surf();ice();
 }
 // --- Tides: NOAA station 8440452, Plum Island, worked out ahead through 2036
 let tl=[];
@@ -325,6 +328,36 @@ function tides(){
  $('tide').hidden=!td.length;if(!td.length)return;
  wave(td,now);
  if(nx){const m=Math.round((nx.t-now)/6e4);$('tnow').textContent=`${nx.h?'Rising, high':'Falling, low'} in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m`}
+}
+// --- Surf: a poster scene, drawn to fit. Each coming day is a wave as high as its forecast.
+const BOARD='M0-132C18-106 27-64 27-8C27 52 20 98 10 126Q0 133-10 126C-20 98-27 52-27-8C-27-64-18-106 0-132Z';
+function surf(){
+ const s=wx&&wx.surf,box=$('surf'),d0=iso(today),ds=(s&&Array.isArray(s.days)?s.days:[]).filter(q=>q&&q.d>=d0&&q.d<=iso(today+6)&&ok(q.f)&&typeof q.h==='string').slice(0,5),a=ds[0];
+ // a forecast more than a day and a half old is not shown
+ const on=!!a&&a.d<=iso(today+1)&&Date.now()-s.at<36*36e5;box.hidden=!on;if(!on)return;
+ const W=box.clientWidth,el=$('sfs');if(!W)return;
+ $('sfh').textContent=a.d===d0?'Surf Today':'Surf Tomorrow';$('sfb').textContent=a.h.slice(0,9);
+ const rip=$('sfr'),risk=/^(low|moderate|high)$/.test(a.rip)?a.rip:'';rip.hidden=!risk;rip.classList.toggle('hi',risk==='high');
+ $('sfw').hidden=!a.w;$('sfw').textContent='Wind '+String(a.w||'').slice(0,14);
+ const inn=$('sfi'),room=W-78;for(const t of['Rip currents: ','Rip risk: ']){rip.textContent=t+risk;inn.classList.toggle('st',false);if(inn.offsetLeft+inn.offsetWidth<=room)break}
+ inn.classList.toggle('st',inn.offsetLeft+inn.offsetWidth>room);
+ const F=ds.slice(1),n=F.length||1,cw=(W-84)/n,X=i=>5+cw*(i+.5),top=inn.offsetTop+inn.offsetHeight,c0=top+64;
+ el.innerHTML='<text class="d">Wed</text><text class="h">8 ft</text>';const[L,M]=[...el.children].map(e=>Math.max(14,e.getBoundingClientRect().height)),y1=c0+6+L*.8,y2=y1+M*.8+2,H=Math.ceil(y2+13);
+ const Y=f=>c0-Math.max(0,Math.min(f,10))*5,P=[[X(-1),Y(a.f)],...F.map((q,i)=>[X(i),Y(q.f)]),[W-48,Y(5)],[W+40,Y(2)]],K=[];
+ P.forEach((q,i)=>{K.push(q);const e=P[i+1];if(e)K.push([(q[0]+e[0])/2,Math.max(q[1],e[1])+6])});
+ const line=(o,dx=0)=>K.reduce((r,[x,y],i)=>{x+=dx;y+=o;if(!i)return`M${f1(x)} ${f1(y)}`;const m=(K[i-1][0]+dx+x)/2;return r+`C${f1(m)} ${f1(K[i-1][1]+o)} ${f1(m)} ${f1(y)} ${f1(x)} ${f1(y)}`},''),sea=(o,dx)=>line(o,dx)+`V${H}H-60V${f1(K[0][1])}Z`;
+ const cx=W-88,cy=c0-32,R=W+H;let rays='';for(let i=0;i<32;i++){const g=i/16*Math.PI,p=q=>`${f1(cx+R*Math.sin(q))} ${f1(cy-R*Math.cos(q))}`;rays+=`M${cx} ${f1(cy)}L${p(g-.049)}L${p(g+.049)}Z`}
+ const k=(H-23)/264,B=W-40,sand=(x,y)=>`M${W-x} ${H}Q${W-x+16} ${H-y+2} ${W-42} ${H-y}T${W} ${H-y-8}`;
+ el.setAttribute('height',H);el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ el.innerHTML=`<defs><clipPath id="sfc"><path d="${BOARD}"/></clipPath><linearGradient id="sfg"><stop offset="${f1(1-215/W)}" stop-color="#f3dfae"/><stop offset="${(1-75/W).toFixed(2)}" stop-color="#f3dfae" stop-opacity="0"/></linearGradient></defs><path d="M0 0H${W}V${H}H0Z" fill="#f3dfae"/><path d="${rays}" fill="#eab45a"/><path d="M0 0H${W}V${H}H0Z" fill="url(#sfg)"/><circle cx="${cx}" cy="${f1(cy)}" r="45" fill="#f7e6bd"/><circle cx="${cx}" cy="${f1(cy)}" r="38" fill="#c4502a"/>
+ <path d="${sea(-6,24)}" fill="#5fa09a"/><path d="${sea(0)}" fill="#1f5a5c"/><path d="${line(8)}" fill="none" stroke="#2f7a78" stroke-width="3"/><path d="${line(0)}" fill="none" stroke="#fffaf0" stroke-width="3.5"/>
+ <path d="${sand(84,28)}V${H}Z" fill="#e3b566"/><path d="${sand(84,28)}" fill="none" stroke="#fffaf0" stroke-width="4"/><path d="M${B} ${H-15}L${W} ${H-23}V${H-11}Z" fill="#a86f22"/>
+ <g transform="translate(${B} ${f1((H-6)/2)}) rotate(5) scale(${k.toFixed(3)})"><path d="${BOARD}" fill="#fffaf0"/><g clip-path="url(#sfc)"><path d="M-30-140H30V-82L-30-62Z" fill="#c4502a"/><path d="M-30-54 30-74V-61L-30-41ZM-30 64 30 44V57L-30 77Z" fill="#e39a35"/><path d="M-30 85 30 65V140H-30Z" fill="#17293b"/><path d="M11-140H30V140H11Q19 0 11-140Z" fill="#17293b" opacity=".2"/></g><path d="M0-130V128" stroke="#17293b" stroke-width="2"/><path d="${BOARD}" fill="none" stroke="#17293b" stroke-width="3"/></g><path d="${sand(68,20)}V${H}Z" fill="#d39a3f"/>`;
+ F.forEach((q,i)=>[['d',new Date(q.d+'T12:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),y1],['h',q.h.slice(0,9),y2]].forEach(([c,t,y])=>{
+  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class',c);e.setAttribute('x',f1(X(i)));e.setAttribute('y',f1(y));e.textContent=t;el.append(e);}));
+ // one size for all the heights, small enough for the widest
+ const hs=[...el.querySelectorAll('.h')],w=Math.max(0,...hs.map(e=>e.getBBox().width));if(w>cw-5){const z=f1(parseFloat(getComputedStyle(hs[0]).fontSize)*(cw-5)/w)+'px';for(const e of hs)e.style.fontSize=z}
+ el.setAttribute('aria-label','Coming days: '+F.map(q=>new Date(q.d+'T12:00Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'})+' '+q.h).join(', '));
 }
 let table=null,tlDay=0;
 function unpack(){

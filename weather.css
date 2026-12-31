@@ -88,6 +88,17 @@ body.wet #wx .bar,body.icy #wx .bar{margin-bottom:21px}
 #wx #water{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:var(--line);font-weight:600}
 #wx #water b{color:#0a4f86;font-size:1.45em;line-height:1}
 
+/* Surf: the picture fills the box, with the words on top of it */
+#wx .surf{padding:0}
+#wx #sfs{display:block;width:100%;border-radius:6px 6px 0 0}
+#wx #sfs text{text-anchor:middle;fill:#fffaf0}#wx #sfs .d{font:600 1.05em var(--sans)}#wx #sfs .h{font:400 1.7em var(--poster);letter-spacing:.03em}
+#wx #sfi{position:absolute;left:var(--px);top:clamp(10px,2vw,18px);width:max-content}
+#wx #sfi>div{display:flex;gap:12px;align-items:center;margin-top:4px}#wx #sfi.st>div{flex-wrap:wrap;gap:2px 12px}#wx #sfi.st{max-width:calc(100% - 78px - var(--px))}
+#wx #sfb{font:400 clamp(40px,12.5vw,60px)/1 var(--poster);letter-spacing:.03em;color:#0a4f86;white-space:nowrap}
+#wx #sfr{width:max-content;padding:2px 10px;border-radius:14px;background:#17293b;color:#f7e6bd;font-weight:700}#wx #sfr.hi{background:#a83814;color:#fff}
+#wx #sfw{margin-top:2px;font-weight:600}
+#wx .surf .src{padding:7px var(--px) 8px;border-radius:0 0 6px 6px;background:#f9efd8;font-size:clamp(12px,3.9vw,14px)}
+
 /* The week */
 #wx #week{display:none}
 body.wk #wx #week,body.al #wx .alr{display:block}

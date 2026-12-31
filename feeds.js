@@ -35,5 +35,34 @@ async function alerts(){
   const a={n:p.event,from:Date.parse(p.onset||p.effective)||0,to:Date.parse(p.ends||p.expires)||undefined,say:what(p)},b=by.get(a.n);if(!b||(a.to||0)>(b.to||0))by.set(a.n,a)}
  return{alerts:{at:Date.now(),items:[...by.values()]}};
 }
-root.Feeds={days,now,alerts,label,json,get,num};
+// Surf: the Weather Service's surf zone forecast for the beaches from Beverly to Newburyport (zone MAZ007), a text bulletin issued early each morning and
+// again in the afternoon. Returns {at: when it was issued, days: [{d: date, h: "3–5 ft", f: feet for the drawing, rip, w: "NW, 10 mph"}]}, or null.
+const WD=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'],MO='JanFebMarAprMayJunJulAugSepOctNovDec';
+function surfText(t){
+ const z=String(t||'').replace(/\r/g,'').split('$$').find(q=>/^MAZ007/m.test(q)||/^MAZ[\d>-]*007/m.test(q));if(!z)return null;
+ const m=/(\d{1,2})(\d\d) ([AP])M E([SD])T \w{3} (\w{3}) +(\d{1,2}) (\d{4})/.exec(z);if(!m)return null;
+ const d0=Date.UTC(+m[7],MO.indexOf(m[5])/3,+m[6]),at=d0+((+m[1]%12+(m[3]==='P'?12:0)+(m[4]==='S'?5:4))*60+ +m[2])*6e4,iso=n=>new Date(d0+n*864e5).toISOString().slice(0,10),dow=new Date(d0).getUTCDay(),days=[];
+ let n=0;const P=[...z.split(/\n\s*&&/)[0].matchAll(/^\.([A-Z][A-Z' ]*?)\.{3}([\s\S]*?)(?=^\.[A-Z]|(?![\s\S]))/gm)];
+ P.forEach(([,name,body],i)=>{
+  if(/NIGHT|EVENING/.test(name))return;
+  const now=/TODAY|THIS (MORNING|AFTERNOON)/.test(name),w=WD.findIndex(x=>name.startsWith(x));
+  // a weekday gives its own date; a holiday name is the day after the one before it
+  n=now?0:w>=0?(w-dow+7)%7||7:n+1;
+  const s=body.replace(/\s+/g,' '),h=/surf heights?[ .]*(?:of |near |around |about |up to )*(\d+)(?: (?:to|or) (\d+))? (?:feet|foot|ft)( or less)?/i.exec(s);if(!h)return;
+  const r=/Rip Current Risk\W*?\.+ *(Low|Moderate|High)/i.exec(s),v=/Winds?\.{2,} *([^.]*)/i.exec(s)||/((?:north|south|east|west|light)\w* (?:and variable )?winds?[^.]*)/i.exec(s),q=v&&/^(north|south|east|west)(east|west)?/i.exec(v[1]),k=v&&/(\d+)(?: to (\d+))? mph/i.exec(v[1]);
+  const o={d:iso(n),h:h[3]?'0–'+h[1]+' ft':h[1]+(h[2]&&h[2]!==h[1]?'–'+h[2]:'')+' ft',f:h[3]?h[1]/2:h[2]?(+h[1]+ +h[2])/2:+h[1]};
+  if(r)o.rip=r[1].toLowerCase();if(q&&k)o.w=(q[1][0]+(q[2]||'').slice(0,1)).toUpperCase()+', '+k[1]+(k[2]?'–'+k[2]:'')+' mph';else if(v&&/light|variable/i.test(v[1]))o.w='light';
+  const j=/ (?:THROUGH|AND) (\w+DAY)$/.exec(name),e=j?(WD.indexOf(j[1])-dow+7)%7||7:n;
+  for(;n<=e;n++)days.push({...o,d:iso(n)});n=e;
+ });
+ return days.length?{at,days}:null;
+}
+// keep today's entry from the older of two forecasts: the afternoon one starts with tomorrow
+const surfJoin=(a,b)=>{if(!a||!b)return a||b;const[n,o]=a.at>=b.at?[a,b]:[b,a];return{at:n.at,days:[...o.days.filter(q=>q.d<n.days[0].d),...n.days]}};
+async function surf(){
+ const g=(await json(NWS+'products/types/SRF/locations/BOX'))['@graph'],d0=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());let s=null;
+ for(const q of g.slice(0,4)){s=surfJoin(s,surfText((await json(NWS+'products/'+q.id)).productText));if(s&&s.days.some(x=>x.d===d0))break}
+ if(!s)throw new Error('no surf forecast');return{surf:s};
+}
+root.Feeds={days,now,alerts,surf,surfText,surfJoin,label,json,get,num};
 })(typeof window==='undefined'?module.exports:window);
