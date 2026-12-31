@@ -1,9 +1,9 @@
 // Run after lists.json changes: node make-calendar.js
 // Checks lists.json, then writes one calendar file for every showing from today on into cal/.
 const fs=require('fs'),path=require('path'),C=require('./cal.js'),html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-const L=JSON.parse(fs.readFileSync(path.join(__dirname,'lists.json'),'utf8')),KEYS=['riptide','events','trustees','portsmouth','refuge','cinema','joppa'];
-// Joppa Flats has a file of its own; if it can't be read, its programs are left out and the rest carries on
-try{L.joppa=JSON.parse(fs.readFileSync(path.join(__dirname,'joppa.json'),'utf8'))}catch{L.joppa={items:[]}}
+const L=JSON.parse(fs.readFileSync(path.join(__dirname,'lists.json'),'utf8')),KEYS=['riptide','events','trustees','portsmouth','refuge','cinema','joppa','goat'];
+// Joppa Flats and The Goat have files of their own; if one can't be read, its events are left out and the rest carries on
+for(const k of ['joppa','goat'])try{L[k]=JSON.parse(fs.readFileSync(path.join(__dirname,k+'.json'),'utf8'))}catch{L[k]={items:[]}}
 for(const k of ['weather',...KEYS])if(!L[k]||typeof L[k]!=='object'||!Array.isArray(L[k].items||L[k].days))throw new Error('lists.json has no usable "'+k+'" part');
 // the page's own rules for place names and allowed links, so names of files always agree
 const src=html.slice(html.indexOf('const SRC=['),html.indexOf('const OK=')),ok=html.slice(html.indexOf('const OK='),html.indexOf('const CATS=')),{SRC,OK}=new Function(src+ok+'return{SRC,OK}')();
