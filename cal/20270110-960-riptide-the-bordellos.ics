@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270110-960-riptide-the-bordellos@outandaboutpi.github.io
+DTSTAMP:20270101T215645Z
+DTSTART:20270110T210000Z
+DTEND:20270111T000000Z
+SUMMARY:The Bordellos
+LOCATION:Riptide Cafe & Bar\, 23 Plum Island Blvd\, Newbury\, MA
+DESCRIPTION:Listed time: 4–7 PM\nCheck with the place before you go.\n
+ https://www.riptidepi.com/
+URL:https://www.riptidepi.com/
+END:VEVENT
+END:VCALENDAR

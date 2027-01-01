@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270605-1200-riptide-trouble-again@outandaboutpi.github.io
+DTSTAMP:20270101T215645Z
+DTSTART:20270606T000000Z
+DTEND:20270606T023000Z
+SUMMARY:Trouble Again
+LOCATION:Riptide Cafe & Bar\, 23 Plum Island Blvd\, Newbury\, MA
+DESCRIPTION:Listed time: 8–10:30 PM\nCheck with the place before you g
+ o.\nhttps://www.riptidepi.com/
+URL:https://www.riptidepi.com/
+END:VEVENT
+END:VCALENDAR
