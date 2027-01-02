@@ -3,13 +3,13 @@ VERSION:2.0
 PRODID:-//Out and About//EN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:20270227-1200-goat-chris-toler@outandaboutpi.github.io
-DTSTAMP:20261231T135007Z
-DTSTART:20270228T010000Z
-DTEND:20270228T030000Z
-SUMMARY:Chris Toler
+UID:20270219-1260-goat-tony-figs@outandaboutpi.github.io
+DTSTAMP:20270102T125605Z
+DTSTART:20270220T020000Z
+DTEND:20270220T040000Z
+SUMMARY:Tony Figs
 LOCATION:The Goat\, 54 Merrimac St\, Newburyport\, MA
-DESCRIPTION:Listed time: 8 PM\nEnd time is a guess\nCheck with the place
+DESCRIPTION:Listed time: 9 PM\nEnd time is a guess\nCheck with the place
   before you go.\nhttps://goatbarnation.com/newburyport/calendar/
 URL:https://goatbarnation.com/newburyport/calendar/
 END:VEVENT

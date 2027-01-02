@@ -3,13 +3,13 @@ VERSION:2.0
 PRODID:-//Out and About//EN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:20270116-1200-goat-chris-toler@outandaboutpi.github.io
-DTSTAMP:20261231T135007Z
-DTSTART:20270117T010000Z
-DTEND:20270117T030000Z
+UID:20270102-1260-goat-chris-toler@outandaboutpi.github.io
+DTSTAMP:20270102T125605Z
+DTSTART:20270103T020000Z
+DTEND:20270103T040000Z
 SUMMARY:Chris Toler
 LOCATION:The Goat\, 54 Merrimac St\, Newburyport\, MA
-DESCRIPTION:Listed time: 8 PM\nEnd time is a guess\nCheck with the place
+DESCRIPTION:Listed time: 9 PM\nEnd time is a guess\nCheck with the place
   before you go.\nhttps://goatbarnation.com/newburyport/calendar/
 URL:https://goatbarnation.com/newburyport/calendar/
 END:VEVENT
