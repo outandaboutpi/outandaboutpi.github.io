@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270303-570-joppa-wednesday-morning-birding@outandaboutpi.github.io
+DTSTAMP:20270102T131409Z
+DTSTART:20270303T143000Z
+DTEND:20270303T173000Z
+SUMMARY:Wednesday Morning Birding
+LOCATION:Joppa Flats Education Center\, 1 Plum Island Turnpike\, Newbury
+ port\, MA
+DESCRIPTION:Listed time: 9:30 AM–12:30\nCheck with the place before yo
+ u go.\nhttps://www.massaudubon.org/programs/joppa-flats/104971-wednesda
+ y-morning-birding
+URL:https://www.massaudubon.org/programs/joppa-flats/104971-wednesday-mo
+ rning-birding
+END:VEVENT
+END:VCALENDAR

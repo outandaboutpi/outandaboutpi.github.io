@@ -1,19 +1,6 @@
 {
- "at": 1798565126972,
+ "at": 1798895649000,
  "items": [
-  {
-   "c": "out",
-   "dates": [
-    {
-     "d": "2027-01-01",
-     "t": "8:30–11:30 AM",
-     "u": "https://www.massaudubon.org/programs/joppa-flats/104959-new-year-s-day-birdwatching"
-    }
-   ],
-   "n": "New Year's Day Birdwatching",
-   "p": "Joppa Flats, Newburyport",
-   "u": "https://www.massaudubon.org/programs/joppa-flats/104959-new-year-s-day-birdwatching"
-  },
   {
    "c": "out",
    "dates": [
@@ -59,6 +46,11 @@
      "d": "2027-02-24",
      "t": "9:30 AM–12:30",
      "u": "https://www.massaudubon.org/programs/joppa-flats/104970-wednesday-morning-birding"
+    },
+    {
+     "d": "2027-03-03",
+     "t": "9:30 AM–12:30",
+     "u": "https://www.massaudubon.org/programs/joppa-flats/104971-wednesday-morning-birding"
     }
    ],
    "n": "Wednesday Morning Birding",
