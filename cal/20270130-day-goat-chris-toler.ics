@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Out and About//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270130-day-goat-chris-toler@outandaboutpi.github.io
+DTSTAMP:20270102T125251Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Chris Toler
+LOCATION:The Goat\, 54 Merrimac St\, Newburyport\, MA
+DESCRIPTION:No start time listed\nCheck with the place before you go.\nh
+ ttps://goatbarnation.com/newburyport/calendar/
+URL:https://goatbarnation.com/newburyport/calendar/
+END:VEVENT
+END:VCALENDAR
